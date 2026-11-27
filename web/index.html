@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Web Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🎨 QR Code Web Editor</h1>
+
+  <div class="container">
+    <div class="controls">
+      <label>Texte à encoder</label>
+      <textarea id="qrText" rows="3">https://github.com/LepetitPortfolio</textarea>
+
+      <label>Niveau de correction</label>
+      <select id="qrLevel">
+        <option value="0">L (7%)</option>
+        <option value="1" selected>M (15%)</option>
+        <option value="2">Q (25%)</option>
+        <option value="3">H (30%)</option>
+      </select>
+
+      <label>Échelle (px/module)</label>
+      <input type="number" id="qrScale" value="8" min="1" max="50">
+
+      <label>Marge (modules)</label>
+      <input type="number" id="qrMarge" value="4" min="0" max="20">
+
+      <label>Couleur modules foncés</label>
+      <input type="color" id="cDark" value="#141414">
+
+      <label>Couleur modules clairs</label>
+      <input type="color" id="cLight" value="#f0f0f0">
+
+      <label>Couleur de fond</label>
+      <input type="color" id="cBg" value="#f0f0f0">
+
+      <button id="btnDownload">⬇ Télécharger PNG</button>
+    </div>
+
+    <div class="preview">
+      <canvas id="qrCanvas"></canvas>
+    </div>
+  </div>
+
+  <script src="qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
