@@ -144,7 +144,7 @@ button.secondary:hover { background: #21867a; }
 
 /* ===== MODE SOMBRE ===== */
 body.dark { background: #121417; color: #e8e8e8; }
-body.dark header { background: #0d2137; }
+body.dark header { background: #c45810; }
 body.dark .panel,
 body.dark .preview,
 body.dark .actions {
@@ -163,3 +163,5 @@ body.dark button { background: #2f5d8a; }
 body.dark button:hover { background: #27496e; }
 body.dark button.secondary { background: #1f6e63; }
 body.dark button.secondary:hover { background: #185a52; }
+
+.hidden { display: none !important; }

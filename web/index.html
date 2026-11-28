@@ -6,14 +6,17 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header><h1>🎨 QR Code Web Editor</h1></header>
+  <header>
+    <h1>🎨 QR Code Web Editor</h1>
+    <button id="darkToggle" class="dark-toggle" title="Mode sombre / clair">🌙</button>
+  </header>
 
   <main class="layout">
     <!-- Colonne gauche -->
     <div class="left">
       <section class="panel contenu">
         <h2>Contenu</h2>
-        <textarea id="qrText" rows="2">https://github.com/LepetitPortfolio</textarea>
+        <textarea id="qrText" rows="2">écrivez votre message ici</textarea>
         <label>Niveau de correction
           <select id="qrLevel">
             <option value="0">L (7%)</option>
@@ -41,10 +44,9 @@
         <section class="panel couleurs">
           <h2>Couleurs</h2>
           <label>Modules <input type="color" id="cDark" value="#000000"></label>
-          <label>Fond <input type="color" id="cLight" value="#ffffff"></label>
-          <label>Arrière-plan <input type="color" id="cBg" value="#ffffff"></label>
-          <label>Dégradé <input type="color" id="cGrad" value="#ff0080"></label>
           <label class="chk"><input type="checkbox" id="gradient"> Activer dégradé</label>
+          <label id="gradRow" class="hidden">Dégradé <input type="color" id="cGrad" value="#ff0080"></label>
+          <label>Fond <input type="color" id="cBg" value="#ffffff"></label>
         </section>
       </div>
     </div>
