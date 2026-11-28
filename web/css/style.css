@@ -45,9 +45,9 @@ header h1 { font-size: 1.2rem; }
 .layout {
   flex: 1;
   display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 16px;
-  padding: 16px;
+  grid-template-columns: 64% 36%;   /* ← gauche 64% (704px), droite 36% (400px) */
+  gap: 0;
+  padding: 16px 0;
   overflow: hidden;
 }
 
@@ -57,6 +57,7 @@ header h1 { font-size: 1.2rem; }
   flex-direction: column;
   gap: 12px;
   overflow-y: auto;
+  max-width: 688px;    /* 64% de 1100px */
 }
 .left-bottom {
   flex: 1;
@@ -72,12 +73,12 @@ header h1 { font-size: 1.2rem; }
   flex-direction: column;
   gap: 12px;
   min-height: 0;
-  align-items: center;   /* centre la preview horizontalement */
+  max-width: 400px;    /* 36% de 1100px */
+  align-items: center;
 }
 
 .preview {
-  width: 25%;            /* ← 25% de la max-width (1100px → ~275px) */
-  min-width: 220px;
+  width: 100%;         /* ← prend toute la colonne droite (400px max) */
   flex: none;
   display: flex;
   align-items: center;
@@ -90,8 +91,7 @@ header h1 { font-size: 1.2rem; }
 }
 
 .actions {
-  width: 25%;            /* même largeur que la preview */
-  min-width: 220px;
+  width: 100%;         /* ← même largeur que la preview */
   display: flex;
   gap: 8px;
   background: #fff;
