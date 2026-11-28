@@ -5,16 +5,16 @@ using namespace emscripten;
 
 struct ColorJS { int r, g, b, a; };
 
-struct QRResult {
+struct QRResult
+{
     std::vector<int> matrix;   // aplatie : matrix[y * size + x]
     int size;
     ColorJS bit1, bit0, font;
 };
 
-static QRResult generateQR(const std::string& text, int level,
-                           ColorJS c1, ColorJS c0, ColorJS cf) {
-    QRCodeData data = QRCodeGenerator::GenerateQRMatrix(
-        text, static_cast<CorrectionLevel>(level));
+static QRResult generateQR(const std::string& _Text, int _Level, ColorJS _C1, ColorJS _C0, ColorJS _CF)
+{
+    QRCodeData data = QRCodeGenerator::GenerateQRMatrix(_Text, static_cast<CorrectionLevel>(_Level));
 
     QRResult r;
     r.size = (int)data.MatrixQR.size();
@@ -23,13 +23,16 @@ static QRResult generateQR(const std::string& text, int level,
         for (int v : row)
             r.matrix.push_back(v);
 
-    r.bit1 = { c1.r, c1.g, c1.b, c1.a };
-    r.bit0 = { c0.r, c0.g, c0.b, c0.a };
-    r.font = { cf.r, cf.g, cf.b, cf.a };
+    r.bit1 = { _C1.r, _C1.g, _C1.b, _C1.a };
+    r.bit0 = { _C0.r, _C0.g, _C0.b, _C0.a };
+    r.font = { _CF.r, _CF.g, _CF.b, _CF.a };
     return r;
 }
 
-EMSCRIPTEN_BINDINGS(qrcode) {
+EMSCRIPTEN_BINDINGS(qrcode)
+{
+    register_vector<int>("VectorInt");   // ← indispensable pour vector<int>
+
     value_object<ColorJS>("ColorJS")
         .field("r", &ColorJS::r).field("g", &ColorJS::g)
         .field("b", &ColorJS::b).field("a", &ColorJS::a);
