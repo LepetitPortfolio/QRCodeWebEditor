@@ -1,9 +1,18 @@
 @echo off
+
+if not "%MSYSTEM%"=="" (
+    echo ERREUR : lance ce script depuis cmd.exe, pas Git Bash !
+    pause
+    exit /b 1
+)
+
+echo [0/4] Lance ce script depuis cmd.exe !
+
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
 
 REM Chemin vers emsdk (modifie si besoin)
-set EMSDK_PATH="D:\Logiciels\emsdk\"
+set EMSDK_PATH=D:\Logiciels\emsdk
 
 echo [1/4] Activation de l'environnement Emscripten...
 if not exist "%EMSDK_PATH%\emsdk_env.bat" (
