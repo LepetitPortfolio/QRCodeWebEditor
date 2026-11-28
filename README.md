@@ -1,215 +1,119 @@
 # 🎨 QRCodeWebEditor
 
-Éditeur graphique de QR codes directement dans le navigateur.
-Le moteur de génération est du **C++ compilé en WebAssembly (WASM)** via Emscripten,
-s'appuyant sur la bibliothèque [QRCodeGenerator](https://github.com/LepetitPortfolio/QRCodeGenerator).
+Éditeur graphique de QR codes, directement dans le navigateur.
+Le moteur de génération est du **C++17 compilé en WebAssembly** via Emscripten, et s'appuie sur la bibliothèque [QRCodeGenerator](https://github.com/LepetitPortfolio/QRCodeGenerator).
 
 ---
 
 ## ✨ Fonctionnalités
 
-- Génération de QR code en temps réel depuis un texte
-- Niveau de correction d'erreur : L / M / Q / H
-- Personnalisation des couleurs (modules, fond, dégradé optionnel)
-- Modes d'affichage : normal, arrondi, points
+- Génération de QR code en temps réel pendant la saisie
+- Niveau de correction d'erreur : L (7 %) / M (15 %) / Q (25 %) / H (30 %)
+- Couleurs personnalisables : modules, fond, dégradé optionnel
+- Styles de modules : carrés, points, arrondis
 - Échelle et marge réglables
-- Mode sombre 🌙
+- Mode sombre 🌙 (mémorisé dans `localStorage`)
 - Export **PNG** et **SVG**
-- Aperçu centré en colonne de droite (25 % de la largeur)
 
 ---
 
-## 📁 Structure du projet
-The user wants me to sync with the repo and generate a README.md. Let me fetch the repo structure first.
+## 🏗️ Architecture
 
-Je me synchronise avec le dépôt pour voir sa structure actuelle avant de rédiger le README :
-GitHub·Get File Contents
-Arguments
-Fields
-#1
-name
-#2
-type
-#3
-path
-Owner
-LepetitPortfolio
-Path
-Repo
-QRCodeWebEditor
-Réponse
-Name	Path	Type
-.gitattributes
-	
-.gitattributes
-	
-file
-.gitignore
-	
-.gitignore
-	
-file
-CMakeLists.txt
-	
-CMakeLists.txt
-	
-file
-Start.bat
-	
-Start.bat
-	
-file
-Start.sh
-	
-Start.sh
-	
-file
-cmake
-	
-cmake
-	
-dir
-wasm
-	
-wasm
-	
-dir
-web
-	
-web
-	
-dir
-TXT
-CMakeLists.txt
-
-L'utilisateur veut un README.md. Je devrais vérifier la structure web/ pour documenter correctement, puis générer le README. Je peux lire rapidement la structure web et les scripts Start pour être précis.
-GitHub·Get File Contents
-Arguments
-Fields
-#1
-name
-#2
-path
-Owner
-LepetitPortfolio
-Path
-web
-Repo
-QRCodeWebEditor
-Réponse
-Name	Path
-css
-	
-web/css
+```
+Navigateur                         WebAssembly
+──────────                         ───────────
 index.html
-	
-web/index.html
-js
-	
-web/js
-qrcode.js
-	
-web/qrcode.js
-qrcode.wasm
-	
-web/qrcode.wasm
-BAT
-Start.bat
-SH
-Start.sh
-Terminé
+ ├─ js/main.js        orchestration UI, dark mode, événements
+ ├─ js/qr-service.js  pont vers le module WASM (createQRCodeModule)
+ ├─ js/renderer.js    dessin Canvas 2D (styles, dégradé)
+ ├─ js/exporters.js   export PNG / SVG
+ └─ qrcode.js/qrcode.wasm   ← bindings Emscripten (embind)
+                                   wasm/bindings.cpp (C++)
+                                   └─ QRCodeGenerator (FetchContent)
+```
 
-L'utilisateur demande un README.md. Je vais le générer et le présenter. Je ne dois pas le pousser sur le dépôt sans demande explicite. Je vais rédiger le README complet basé sur ce que j'ai vu du dépôt.
-
-Voici le README.md complet, rédigé à partir de l'état actuel du dépôt :
-
-# 🎨 QRCodeWebEditor
-
-Éditeur graphique de QR codes directement dans le navigateur.
-Le moteur de génération est du **C++ compilé en WebAssembly (WASM)** via Emscripten,
-s'appuyant sur la bibliothèque [QRCodeGenerator](https://github.com/LepetitPortfolio/QRCodeGenerator).
-
----
-
-## ✨ Fonctionnalités
-
-- Génération de QR code en temps réel depuis un texte
-- Niveau de correction d'erreur : L / M / Q / H
-- Personnalisation des couleurs (modules, fond, dégradé optionnel)
-- Modes d'affichage : normal, arrondi, points
-- Échelle et marge réglables
-- Mode sombre 🌙
-- Export **PNG** et **SVG**
-- Aperçu centré en colonne de droite (25 % de la largeur)
+- Le C++ expose une seule fonction `generateQR(text, level, colors...)` qui renvoie la matrice aplatie du QR code (`matrix[y * size + x]`) plus les couleurs, via des `value_object` embind.
+- Tout le rendu (styles de modules, dégradé, marges) est fait côté JavaScript en Canvas 2D : le WASM ne fait que le calcul de la matrice.
 
 ---
 
 ## 📁 Structure du projet
 
+```
 QRCodeWebEditor/
-├── CMakeLists.txt          # Build WASM (Emscripten)
-├── Start.bat               # Build + serveur (Windows)
-├── Start.sh                # Build + serveur (Linux/macOS)
+├── CMakeLists.txt                 # Build WASM (Emscripten, C++17)
+├── Start.bat                      # Build + serveur local (Windows)
+├── Start.sh                       # Build + serveur local (Linux/macOS)
 ├── cmake/
-│   └── FetchQRCodeGenerator.cmake
+│   └── FetchQRCodeGenerator.cmake # Récupère QRCodeGenerator (FetchContent)
 ├── wasm/
-│   └── bindings.cpp        # Bindings embind (C++ → JS)
-├── external/qrcodegen/     # Cloné automatiquement (QRCodeGenerator)
+│   └── bindings.cpp               # Bindings embind (C++ → JS)
+├── external/qrcodegen/            # Cloné par Start.bat (hors git)
 └── web/
     ├── index.html
     ├── css/style.css
-    ├── js/                 # main.js, qr-service.js, renderer.js, exporters.js
-    ├── qrcode.js           # Généré (Emscripten)
-    └── qrcode.wasm         # Généré (WASM)
+    ├── js/                        # main.js, qr-service.js, renderer.js, exporters.js
+    ├── qrcode.js                  # Généré (glue Emscripten)
+    └── qrcode.wasm                # Généré (module WASM)
+```
 
 ---
 
 ## 🛠️ Prérequis
 
-- **Emscripten SDK (emsdk)** — [installation](https://emscripten.org/docs/getting_started/downloads.html)
-- **CMake** + **Ninja**
-- **Git** et **Python 3**
+- [Emscripten SDK (emsdk)](https://emscripten.org/docs/getting_started/downloads.html)
+- **CMake** (≥ 3.10) et **Ninja**
+- **Git**
+- **Python 3** (pour le serveur local)
 
-> Windows : adapte `EMSDK_PATH` et `CMAKE_BIN` en haut de `Start.bat`
-> Linux/macOS : adapte `EMSDK_PATH` en haut de `Start.sh`
+> **Windows** : adapte `EMSDK_PATH` et `CMAKE_BIN` en haut de `Start.bat`.
+> **Linux/macOS** : adapte `EMSDK_PATH` en haut de `Start.sh` (par défaut `~/emsdk`).
 
 ---
 
 ## 🚀 Lancer le projet
 
 ### Windows
+
 ```bat
 Start.bat
 ```
 
 ### Linux / macOS
 
-```bat
+```bash
 chmod +x Start.sh
 ./Start.sh
 ```
 
-Le script clone/met à jour QRCodeGenerator, compile le WASM, copie qrcode.js / qrcode.wasm dans web/, puis lance un serveur local.
+Les scripts enchaînent : récupération de QRCodeGenerator → configuration CMake avec le toolchain Emscripten → compilation de la cible `qrcode` → copie de `qrcode.js` / `qrcode.wasm` dans `web/` → serveur local.
 
-Ouvre ensuite : http://localhost:8080
-🔧 Build manuel
+Ouvre ensuite : **http://localhost:8080**
 
-# 1. Cloner la bibliothèque
+---
+
+## 🔧 Build manuel
+
+```bash
+# 1. Récupérer la bibliothèque
 git clone https://github.com/LepetitPortfolio/QRCodeGenerator.git external/qrcodegen
 
 # 2. Activer Emscripten
-source  $ EMSDK/emsdk_env.sh   # ou emsdk_env.bat sous Windows
+source $EMSDK/emsdk_env.sh        # ou emsdk_env.bat sous Windows
 
 # 3. Configurer + compiler
 emcmake cmake -B build -S . -G Ninja \
-  -DFETCHCONTENT_SOURCE_DIR_QRCODEGEN= $ PWD/external/qrcodegen \
+  -DFETCHCONTENT_SOURCE_DIR_QRCODEGEN=$PWD/external/qrcodegen \
   -DCMAKE_HAVE_LIBC_PTHREAD=TRUE
 cmake --build build --target qrcode
 
 # 4. Copier les artefacts et servir
 cp build/qrcode.js build/qrcode.wasm web/
 cd web && python3 -m http.server 8080
+```
+
+---
 
 ## 📜 Licence
 
-Projet personnel — voir le dépôt QRCodeGenerator pour la licence du moteur.
+Projet personnel. Voir le dépôt [QRCodeGenerator](https://github.com/LepetitPortfolio/QRCodeGenerator) pour la licence du moteur.
