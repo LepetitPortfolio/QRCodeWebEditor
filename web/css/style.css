@@ -69,3 +69,13 @@ canvas {
   max-width: 70vw;
   max-height: 70vh;
 }
+
+details { border: 1px solid #444; border-radius: 8px; padding: 8px 10px; }
+summary { cursor: pointer; font-weight: bold; color: #c9b8ff; margin-bottom: 6px; }
+.gradient-pair { display: flex; gap: 6px; }
+button.secondary { background: #2a9d8f; }
+button.secondary:hover { background: #21867a; }
+.controls label input[type="checkbox"] { margin-right: 6px; }
+
+button.secondary { background: #2a9d8f; }
+button.secondary:hover { background: #21867a; }

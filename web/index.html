@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QR Code Web Editor</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <h1>🎨 QR Code Web Editor</h1>
-
   <div class="container">
-    <div class="controls">
+    <div class="controls" id="controls">
       <label>Texte à encoder</label>
       <textarea id="qrText" rows="3">https://github.com/LepetitPortfolio</textarea>
 
@@ -22,30 +21,34 @@
         <option value="3">H (30%)</option>
       </select>
 
+      <label>Style des points</label>
+      <select id="qrStyle">
+        <option value="square" selected>Carrés</option>
+        <option value="rounded">Arrondis</option>
+        <option value="dots">Ronds</option>
+      </select>
+
       <label>Échelle (px/module)</label>
       <input type="number" id="qrScale" value="8" min="1" max="50">
-
       <label>Marge (modules)</label>
       <input type="number" id="qrMarge" value="4" min="0" max="20">
 
       <label>Couleur modules foncés</label>
       <input type="color" id="cDark" value="#141414">
-
       <label>Couleur modules clairs</label>
       <input type="color" id="cLight" value="#f0f0f0">
-
       <label>Couleur de fond</label>
       <input type="color" id="cBg" value="#f0f0f0">
+      <label><input type="checkbox" id="gradient"> Dégradé</label>
+      <input type="color" id="cGrad" value="#7c5cff">
 
-      <button id="btnDownload">⬇ Télécharger PNG</button>
+      <button id="btnPNG">⬇ PNG</button>
+      <button id="btnSVG" class="secondary">⬇ SVG</button>
     </div>
-
-    <div class="preview">
-      <canvas id="qrCanvas"></canvas>
-    </div>
+    <div class="preview"><canvas id="qrCanvas"></canvas></div>
   </div>
 
   <script src="qrcode.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
