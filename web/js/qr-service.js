@@ -2,6 +2,9 @@
 let Module = null;
 
 export async function initQRService() {
+  if (typeof createQRCodeModule !== 'function') {
+    throw new Error("qrcode.js non chargé : ajoute <script src=\"qrcode.js\"></script> avant main.js");
+  }
   Module = await createQRCodeModule();
 }
 
@@ -15,6 +18,7 @@ export function hexToColor(h) {
 }
 
 export function generate(text, level, cDark, cLight, cBg) {
+  if (!Module) throw new Error("Module QR non initialisé (initQRService pas appelé ?)");
   return Module.generateQR(
     text,
     level,

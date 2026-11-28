@@ -1,4 +1,5 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
   font-family: system-ui, sans-serif;
   background: #f4f6f8;
@@ -6,6 +7,9 @@ body {
   height: 100vh;
   display: flex;
   flex-direction: column;
+  max-width: 1100px;   /* ← limite à 1100px */
+  margin: 0 auto;      /* ← centré sur les grands écrans */
+  width: 100%;
 }
 
 header {
@@ -13,8 +17,29 @@ header {
   background: #1d3557;
   color: #fff;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 header h1 { font-size: 1.2rem; }
+
+/* Bouton mode sombre */
+.dark-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex: none;
+  width: 40px;
+  padding: 6px;
+  font-size: 1rem;
+  background: rgba(255,255,255,.15);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.dark-toggle:hover { background: rgba(255,255,255,.3); }
 
 /* Layout principal : 2 colonnes */
 .layout {
@@ -26,7 +51,7 @@ header h1 { font-size: 1.2rem; }
   overflow: hidden;
 }
 
-/* Colonne gauche : Contenu en haut, puis Apparence | Couleurs */
+/* Colonne gauche */
 .left {
   display: flex;
   flex-direction: column;
@@ -41,15 +66,19 @@ header h1 { font-size: 1.2rem; }
   align-items: start;
 }
 
-/* Colonne droite : preview + boutons en bas */
+/* Colonne droite : preview + boutons */
 .right {
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-height: 0;
+  align-items: center;   /* centre la preview horizontalement */
 }
+
 .preview {
-  flex: 1;
+  width: 25%;            /* ← 25% de la max-width (1100px → ~275px) */
+  min-width: 220px;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,7 +88,10 @@ header h1 { font-size: 1.2rem; }
   overflow: auto;
   padding: 20px;
 }
+
 .actions {
+  width: 25%;            /* même largeur que la preview */
+  min-width: 220px;
   display: flex;
   gap: 8px;
   background: #fff;
@@ -109,3 +141,25 @@ button.secondary { background: #2a9d8f; }
 button.secondary:hover { background: #21867a; }
 
 #qrCanvas { image-rendering: pixelated; max-width: 100%; height: auto; }
+
+/* ===== MODE SOMBRE ===== */
+body.dark { background: #121417; color: #e8e8e8; }
+body.dark header { background: #0d2137; }
+body.dark .panel,
+body.dark .preview,
+body.dark .actions {
+  background: #1e2228;
+  box-shadow: 0 1px 4px rgba(0,0,0,.5);
+}
+body.dark .panel h2 { color: #7fb3ff; }
+body.dark textarea,
+body.dark select,
+body.dark input[type=number] {
+  background: #2a2f36;
+  color: #e8e8e8;
+  border-color: #444;
+}
+body.dark button { background: #2f5d8a; }
+body.dark button:hover { background: #27496e; }
+body.dark button.secondary { background: #1f6e63; }
+body.dark button.secondary:hover { background: #185a52; }
