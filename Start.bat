@@ -1,12 +1,14 @@
 @echo off
 
-if not "%MSYSTEM%"=="" (
-    echo ERREUR : lance ce script depuis cmd.exe, pas Git Bash !
+REM Detecte un shell MSYS/Bash : dans cmd.exe, %CD% commence par "Lettre:\"
+echo %CD% | findstr /r /b /c:"[A-Za-z]:\\\\" >nul
+if errorlevel 1 (
+    echo ERREUR : lance ce script depuis cmd.exe, pas depuis Git Bash/MSYS !
     pause
     exit /b 1
 )
 
-echo [0/4] Lance ce script depuis cmd.exe !
+echo [0/4] Pret a builder...
 
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
