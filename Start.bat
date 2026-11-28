@@ -1,6 +1,7 @@
 @echo off
+setlocal EnableDelayedExpansion
 
-REM Detecte un shell MSYS/Bash : dans cmd.exe, %CD% commence par "Lettre:\"
+REM --- Garde anti-Git Bash (shell Unix) ---
 echo %CD% | findstr /r /b /c:"[A-Za-z]:\\\\" >nul
 if errorlevel 1 (
     echo ERREUR : lance ce script depuis cmd.exe, pas depuis Git Bash/MSYS !
@@ -8,10 +9,18 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM --- Nettoyage du PATH : supprimer les chemins MSYS (/...) herites de Git Bash ---
+set "CLEANPATH="
+for %%A in ("%PATH:;=" "%") do (
+    set "p=%%~A"
+    if not "!p:~0,1!"=="/" set "CLEANPATH=!CLEANPATH!;!p!"
+)
+set "PATH=%SystemRoot%\System32;%SystemRoot%;%SystemRoot%\System32\Wbem!CLEANPATH!"
+set "MSYSTEM="
+
 echo [0/4] Pret a builder...
 
 chcp 65001 >nul
-setlocal EnableDelayedExpansion
 
 REM Chemin vers emsdk (modifie si besoin)
 set EMSDK_PATH=D:\Logiciels\emsdk
@@ -24,7 +33,7 @@ if not exist "%EMSDK_PATH%\emsdk_env.bat" (
 )
 call "%EMSDK_PATH%\emsdk_env.bat"
 if errorlevel 1 (
-    echo ERREUR : emsdk introuvable dans %EMSDK_PATH%
+    echo ERREUR : activation emsdk echouee dans %EMSDK_PATH%
     pause
     exit /b 1
 )
