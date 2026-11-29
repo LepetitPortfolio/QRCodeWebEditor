@@ -25,11 +25,5 @@ const WHITE = { r: 255, g: 255, b: 255, a: 255 };
 
 export function generate(text, level, cDark, cBg) {
   if (!Module) throw new Error("Module QR non initialisé (initQRService pas appelé ?)");
-  return Module.generateQR(
-    text,
-    level,
-    hexToColor(cDark),   // C1 = modules
-    WHITE,               // C0 = blanc fixe
-    hexToColor(cBg)      // CF = fond
-  );
+  return Module.generateQR(text, level, hexToColor(cDark), WHITE, hexToColor(cBg));
 }

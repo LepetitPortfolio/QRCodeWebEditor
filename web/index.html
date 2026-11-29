@@ -67,7 +67,17 @@
         <button id="btnSVG" class="secondary">💾 SVG</button>
       </section>
     </div>
-  </main>
+    </main>
+
+  <footer class="site-footer">
+    <a href="https://simon-lepetit.pages-perso.free.fr/" target="_blank" rel="noopener noreferrer">🌐 Mon portfolio</a>
+    <span class="sep">•</span>
+    <a href="https://github.com/LepetitPortfolio/QRCodeWebEditor" target="_blank" rel="noopener noreferrer">💻 Code source</a>
+  </footer>
+
+  <!-- ⚠️ Le glue Emscripten DOIT être chargé AVANT les modules -->
+  <script src="tools/qrcode.js"></script>
+  <script type="module" src="js/main.js"></script>
 
   <!-- ⚠️ Le glue Emscripten DOIT être chargé AVANT les modules -->
   <script src="tools/qrcode.js"></script>
