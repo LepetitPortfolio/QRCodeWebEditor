@@ -165,3 +165,38 @@ body.dark button.secondary { background: #1f6e63; }
 body.dark button.secondary:hover { background: #185a52; }
 
 .hidden { display: none !important; }
+
+/* ===== Textes autour du QR ===== */
+/* ===== Textes ===== */
+.textes h2 { display: flex; justify-content: space-between; align-items: center; }
+.btn-add {
+  border: none; background: #1d3557; color: #fff;
+  width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+.btn-add:hover { background: #2a4a7f; }
+
+.text-slot {
+  border: 1px solid #e2e2e2; border-radius: 8px;
+  padding: 8px; margin-top: 8px; position: relative;
+}
+body.dark .text-slot { border-color: #444; background: #23272e; }
+
+.text-slot .slot-head { display: flex; align-items: center; gap: 6px; }
+.text-slot .slot-head select { flex: 1; padding: 4px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.text-slot .btn-del {
+  border: none; background: #c0392b; color: #fff;
+  width: 24px; height: 24px; border-radius: 6px; cursor: pointer;
+}
+.text-slot input[type=text] {
+  width: 100%; box-sizing: border-box; margin-top: 6px;
+  padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit;
+}
+.text-slot .txt-opts { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+.text-slot .txt-opts select { flex: 1; padding: 4px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.text-slot .txt-opts input[type=number] { width: 56px; padding: 4px; border: 1px solid #ccc; border-radius: 6px; }
+.text-slot .txt-opts input[type=color] { width: 34px; height: 26px; border: none; padding: 0; background: none; }
+
+body.dark .text-slot input,
+body.dark .text-slot select {
+  background: #2a2f36; color: #e8e8e8; border-color: #555;
+}
