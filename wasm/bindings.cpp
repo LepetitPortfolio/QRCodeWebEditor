@@ -28,7 +28,7 @@ static QRResult generateQR(const std::string& _Text, int _Level, ColorJS _C1, Co
 
     try
     {
-        QRCodeData data = QRCodeGenerator::GenerateQRMatrix(_Text, static_cast<CorrectionLevel>(_Level));
+        QRCodeData data = QRCodeGenerator::GenerateSimpleQR(_Text, static_cast<CorrectionLevel>(_Level));
 
         r.size = (int)data.MatrixQR.size();
         r.matrix.reserve((size_t)r.size * r.size);
