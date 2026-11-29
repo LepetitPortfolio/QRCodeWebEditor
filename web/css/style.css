@@ -1,6 +1,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
+body 
+{
   font-family: system-ui, sans-serif;
   background: #f4f6f8;
   color: #222;
@@ -12,7 +13,8 @@ body {
   width: 100%;
 }
 
-header {
+header 
+{
   padding: 10px 20px;
   background: #1d3557;
   color: #fff;
@@ -25,7 +27,8 @@ header {
 header h1 { font-size: 1.2rem; }
 
 /* Bouton mode sombre */
-.dark-toggle {
+.dark-toggle 
+{
   position: absolute;
   right: 12px;
   top: 50%;
@@ -42,7 +45,8 @@ header h1 { font-size: 1.2rem; }
 .dark-toggle:hover { background: rgba(255,255,255,.3); }
 
 /* Layout principal : 2 colonnes */
-.layout {
+.layout 
+{
   flex: 1;
   display: grid;
   grid-template-columns: 64% 36%;   /* ← gauche 64% (704px), droite 36% (400px) */
@@ -52,15 +56,16 @@ header h1 { font-size: 1.2rem; }
 }
 
 /* Colonne gauche */
-.left {
+.left 
+{
   display: flex;
   flex-direction: column;
   gap: 12px;
   overflow-y: auto;
   max-width: 688px;    /* 64% de 1100px */
 }
-.left-bottom {
-  flex: 1;
+.left-bottom 
+{
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -68,7 +73,8 @@ header h1 { font-size: 1.2rem; }
 }
 
 /* Colonne droite : preview + boutons */
-.right {
+.right 
+{
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -77,7 +83,8 @@ header h1 { font-size: 1.2rem; }
   align-items: center;
 }
 
-.preview {
+.preview 
+{
   width: 100%;         /* ← prend toute la colonne droite (400px max) */
   flex: none;
   display: flex;
@@ -167,15 +174,38 @@ body.dark button.secondary:hover { background: #185a52; }
 .hidden { display: none !important; }
 
 /* ===== Textes autour du QR ===== */
-/* ===== Textes ===== */
-.textes h2 { display: flex; justify-content: space-between; align-items: center; }
-.btn-add {
+#textList 
+{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  max-height: auto;
+  overflow-y: auto;
+}
+
+.textes h2 
+{ 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+}
+.btn-add 
+{
   border: none; background: #1d3557; color: #fff;
-  width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px;
+  width: 28px; 
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: 8px; cursor: pointer; font-size: 14px;
 }
 .btn-add:hover { background: #2a4a7f; }
 
-.text-slot {
+.text-slot 
+{
   border: 1px solid #e2e2e2; border-radius: 8px;
   padding: 8px; margin-top: 8px; position: relative;
 }
@@ -186,6 +216,12 @@ body.dark .text-slot { border-color: #444; background: #23272e; }
 .text-slot .btn-del {
   border: none; background: #c0392b; color: #fff;
   width: 24px; height: 24px; border-radius: 6px; cursor: pointer;
+  padding: 0;                          /* ← idem */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: 6px; cursor: pointer;
 }
 .text-slot input[type=text] {
   width: 100%; box-sizing: border-box; margin-top: 6px;
