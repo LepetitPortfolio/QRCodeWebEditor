@@ -27,7 +27,7 @@ index.html
  ├─ js/qr-service.js  pont vers le module WASM (createQRCodeModule)
  ├─ js/renderer.js    dessin Canvas 2D (styles, dégradé)
  ├─ js/exporters.js   export PNG / SVG
- └─ qrcode.js/qrcode.wasm   ← bindings Emscripten (embind)
+ └─ serve.js/qrcode.wasm   ← bindings Emscripten (embind)
                                    wasm/bindings.cpp (C++)
                                    └─ QRCodeGenerator (FetchContent)
 ```
@@ -53,7 +53,7 @@ QRCodeWebEditor/
     ├── index.html
     ├── css/style.css
     ├── js/                        # main.js, qr-service.js, renderer.js, exporters.js
-    ├── qrcode.js                  # Généré (glue Emscripten)
+    ├── serve.js                  # Généré (glue Emscripten)
     └── qrcode.wasm                # Généré (module WASM)
 ```
 
@@ -86,7 +86,7 @@ chmod +x Start.sh
 ./Start.sh
 ```
 
-Les scripts enchaînent : récupération de QRCodeGenerator → configuration CMake avec le toolchain Emscripten → compilation de la cible `qrcode` → copie de `qrcode.js` / `qrcode.wasm` dans `web/` → serveur local.
+Les scripts enchaînent : récupération de QRCodeGenerator → configuration CMake avec le toolchain Emscripten → compilation de la cible `qrcode` → copie de `serve.js` / `qrcode.wasm` dans `web/` → serveur local.
 
 Ouvre ensuite : **http://localhost:8080**
 
@@ -108,7 +108,7 @@ emcmake cmake -B build -S . -G Ninja \
 cmake --build build --target qrcode
 
 # 4. Copier les artefacts et servir
-cp build/qrcode.js build/qrcode.wasm web/
+cp build/serve.js build/qrcode.wasm web/
 cd web && python3 -m http.server 8080
 ```
 

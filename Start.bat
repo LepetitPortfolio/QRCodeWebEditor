@@ -51,7 +51,7 @@ if errorlevel 1 goto :error
 
 echo [5/5] Copie des fichiers dans web\...
 if not exist web mkdir web
-copy /Y build\qrcode.js web\ >nul
+copy /Y build\serve.js web\tools\ >nul
 copy /Y build\qrcode.wasm web\ >nul
 
 echo Build OK ! http://localhost:8080
