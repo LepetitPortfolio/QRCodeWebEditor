@@ -17,7 +17,7 @@ echo "[3/4] Compilation..."
 cmake --build build || exit 1
 
 echo "[4/4] Copie des fichiers dans web/..."
-cp build/serve.js build/qrcode.wasm web/
+cp build/qrcode.js build/qrcode.wasm web/
 
 echo ""
 echo "============================================"

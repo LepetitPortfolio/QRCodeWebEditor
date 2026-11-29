@@ -5,10 +5,10 @@ export async function initQRService()
 {
   if (initPromise) return initPromise;
   if (typeof createQRCodeModule !== 'function') {
-    throw new Error("tools/serve.js non chargé");
+    throw new Error("tools/qrcode.js non chargé");
   }
   initPromise = createQRCodeModule({
-    locateFile: (path) => path.endsWith('.wasm') ? 'qrcode.wasm' : path
+    locateFile: (path) => path.endsWith('.wasm') ? 'tools/qrcode.wasm' : path
   }).then(m => { Module = m; return m; });
   return initPromise;
 }

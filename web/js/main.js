@@ -98,5 +98,5 @@ initQRService()
   .catch(err => {
     console.error("Échec de l'initialisation WASM :", err);
     document.querySelector('.preview').innerHTML =
-      '<p style="color:red;padding:1rem">⚠️ Impossible de charger le module QR (serve.js).</p>';
+      '<p style="color:red;padding:1rem">⚠️ Impossible de charger le module QR (qrcode.js).</p>';
   });
