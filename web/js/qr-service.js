@@ -1,10 +1,17 @@
 let Module = null;
+let initPromise = null;
 
-export async function initQRService() {
-  if (typeof createQRCodeModule !== 'function') {
-    throw new Error("qrcode.js non chargé : ajoute <script src=\"qrcode.js\"></script> avant main.js");
+export function initQRService() 
+{
+  if (initPromise) return initPromise;          // ← évite les appels parallèles qui abortent
+  if (typeof createQRCodeModule !== 'function') 
+  {
+    throw new Error("qrcode.js non chargé");
   }
-  Module = await createQRCodeModule();
+  initPromise = createQRCodeModule({
+    locateFile: (path) => path.endsWith('.wasm') ? 'qrcode.wasm' : path
+  }).then(m => { Module = m; return m; });
+  return initPromise;
 }
 
 export function hexToColor(h) {
