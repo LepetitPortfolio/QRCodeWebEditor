@@ -12,28 +12,32 @@ Le moteur de génération est du **C++17 compilé en WebAssembly** via Emscripte
 - Couleurs personnalisables : modules, fond, dégradé optionnel
 - Styles de modules : carrés, points, arrondis
 - Échelle et marge réglables
+- **Textes personnalisés autour du QR code** : nombre illimité, 8 points d'accroche (coins, côtés, haut, bas), police, taille, couleur et décalage X/Y réglables par texte
+- **Export / import de la configuration en JSON** (contenu, couleurs, textes, mode sombre)
+- Export **PNG** et **SVG vectoriel** (rects et textes réels, pas une image bitmap)
 - Mode sombre 🌙 (mémorisé dans `localStorage`)
-- Export **PNG** et **SVG**
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-Navigateur                         WebAssembly
-──────────                         ───────────
+Navigateur                              WebAssembly
+──────────                              ───────────
 index.html
- ├─ js/main.js        orchestration UI, dark mode, événements
+ ├─ js/main.js        orchestration UI, dark mode, textes, événements
  ├─ js/qr-service.js  pont vers le module WASM (createQRCodeModule)
- ├─ js/renderer.js    dessin Canvas 2D (styles, dégradé)
- ├─ js/exporters.js   export PNG / SVG
- └─ qrcode.js/qrcode.wasm   ← bindings Emscripten (embind)
-                                   wasm/bindings.cpp (C++)
-                                   └─ QRCodeGenerator (FetchContent)
+ ├─ js/renderer.js    dessin Canvas 2D (styles, dégradé, textes)
+ ├─ js/texts.js       modèle des textes + 8 points d'accroche
+ ├─ js/config.js      export / import de la config JSON
+ ├─ js/exporters.js   export PNG / SVG vectoriel
+ └─ tools/qrcode.js / qrcode.wasm   ← bindings Emscripten (embind)
+                                        wasm/bindings.cpp (C++)
+                                        └─ QRCodeGenerator (FetchContent)
 ```
 
-- Le C++ expose une seule fonction `generateQR(text, level, colors...)` qui renvoie la matrice aplatie du QR code (`matrix[y * size + x]`) plus les couleurs, via des `value_object` embind.
-- Tout le rendu (styles de modules, dégradé, marges) est fait côté JavaScript en Canvas 2D : le WASM ne fait que le calcul de la matrice.
+- Le C++ expose une seule fonction `generateQR(text, level, couleurs)` qui renvoie la matrice aplatie du QR code (`matrix[y * size + x]`) plus les couleurs, via des `value_object` embind. Les erreurs de génération sont interceptées côté C++ (exceptions activées) et journalisées dans la console JS : un résultat vide (`size = 0`) signale l'échec.
+- Tout le rendu (styles de modules, dégradé, textes, marges) est fait côté JavaScript en Canvas 2D : le WASM ne fait que le calcul de la matrice.
 
 ---
 
@@ -52,9 +56,10 @@ QRCodeWebEditor/
 └── web/
     ├── index.html
     ├── css/style.css
-    ├── js/                        # main.js, qr-service.js, renderer.js, exporters.js
-    ├── qrcode.js                  # Généré (glue Emscripten)
-    └── qrcode.wasm                # Généré (module WASM)
+    ├── js/                        # main.js, qr-service.js, renderer.js, texts.js, config.js, exporters.js
+    └── tools/
+        ├── qrcode.js              # Généré (glue Emscripten)
+        └── qrcode.wasm            # Généré (module WASM)
 ```
 
 ---
@@ -86,7 +91,7 @@ chmod +x Start.sh
 ./Start.sh
 ```
 
-Les scripts enchaînent : récupération de QRCodeGenerator → configuration CMake avec le toolchain Emscripten → compilation de la cible `qrcode` → copie de `qrcode.js` / `qrcode.wasm` dans `web/` → serveur local.
+Les scripts enchaînent : récupération de QRCodeGenerator → configuration CMake avec le toolchain Emscripten → compilation de la cible `qrcode` → copie de `qrcode.js` / `qrcode.wasm` dans `web/tools/` → serveur local.
 
 Ouvre ensuite : **http://localhost:8080**
 
@@ -108,7 +113,7 @@ emcmake cmake -B build -S . -G Ninja \
 cmake --build build --target qrcode
 
 # 4. Copier les artefacts et servir
-cp build/qrcode.js build/qrcode.wasm web/
+cp build/qrcode.js build/qrcode.wasm web/tools/
 cd web && python3 -m http.server 8080
 ```
 
