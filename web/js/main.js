@@ -27,7 +27,16 @@ syncGradRow();
 
 /* --- Textes dynamiques (points d'accroche) --- */
 const textList = $('textList');
-const FONTS = ['Arial', 'Georgia', 'Courier New', 'Verdana', 'Impact', 'Trebuchet MS'];
+const FONTS = [
+  // Classiques sans-serif
+  'Arial', 'Helvetica', 'Verdana', 'Tahoma', 'Trebuchet MS', 'Segoe UI',
+  // Classiques serif
+  'Georgia', 'Times New Roman', 'Palatino', 'Garamond',
+  // Monospace
+  'Courier New', 'Consolas', 'Lucida Console',
+  // Affichage / impact
+  'Impact', 'Arial Black', 'Comic Sans MS', 'Brush Script MT'
+];
 const ANCHOR_LABELS = {
   'top-left': '↖️ Haut-gauche', 'top': '⬆️ Haut', 'top-right': '↗️ Haut-droite',
   'left': '⬅️ Gauche', 'right': '➡️ Droite',
