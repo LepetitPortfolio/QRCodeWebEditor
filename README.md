@@ -3,6 +3,8 @@
 Éditeur graphique de QR codes, directement dans le navigateur.
 Le moteur de génération est du **C++17 compilé en WebAssembly** via Emscripten, et s'appuie sur la bibliothèque [QRCodeGenerator](https://github.com/LepetitPortfolio/QRCodeGenerator).
 
+> 🌐 **Une version en ligne est disponible ici** : [https://simon-lepetit.pages-perso.free.fr/QRCodeWebEditor/](https://simon-lepetit.pages-perso.free.fr/QRCodeWebEditor/) — essayez l'éditeur sans rien installer.
+
 ---
 
 ## ✨ Fonctionnalités
