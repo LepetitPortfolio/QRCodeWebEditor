@@ -40,24 +40,26 @@ function renderTextList() {
     const div = document.createElement('div');
     div.className = 'text-item';
     div.innerHTML = `
-      <div class="slot-head">
-        <label class="chk"><input type="checkbox" class="t-enable" ${t.enabled !== false ? 'checked' : ''} title="Activer"></label>
-        <select class="t-anchor" title="Point d'accroche">
-          ${Object.keys(anchorPoints).map(k =>
-            `<option value="${k}" ${k === t.anchor ? 'selected' : ''}>${ANCHOR_LABELS[k] || k}</option>`).join('')}
-        </select>
-        <button type="button" class="btn-del" title="Supprimer">🗑️</button>
-      </div>
-      <input type="text" class="t-value" placeholder="Votre texte…" value="${t.content.replace(/"/g, '"')}">
-      <div class="txt-opts">
-        <select class="t-font">
-          ${FONTS.map(f => `<option value="${f}" ${t.font === f ? 'selected' : ''}>${f}</option>`).join('')}
-        </select>
-        <input type="number" class="t-size" value="${t.size}" min="8" max="80" title="Taille (px)">
-        <input type="number" class="t-ox" value="${t.offsetX}" title="Décalage X (px)" style="width:55px">
-        <input type="number" class="t-oy" value="${t.offsetY}" title="Décalage Y (px)" style="width:55px">
-        <input type="color" class="t-color" value="${t.color}">
-      </div>`;
+  <div class="slot-head">
+    <label class="chk"><input type="checkbox" class="t-enable" ${t.enabled !== false ? 'checked' : ''} title="Activer"></label>
+    <input type="text" class="t-value" placeholder="Votre texte…" value="${t.content.replace(/"/g, '"')}">
+    <button type="button" class="btn-del" title="Supprimer">🗑️</button>
+  </div>
+  <div class="txt-opts">
+    <select class="t-font">
+      ${FONTS.map(f => `<option value="${f}" ${t.font === f ? 'selected' : ''}>${f}</option>`).join('')}
+    </select>
+    <input type="number" class="t-size" value="${t.size}" min="8" max="80" title="Taille (px)">
+    <input type="color" class="t-color" value="${t.color}">
+  </div>
+  <div class="txt-pos">
+    <select class="t-anchor" title="Point d'accroche">
+      ${Object.keys(anchorPoints).map(k =>
+        `<option value="${k}" ${k === t.anchor ? 'selected' : ''}>${ANCHOR_LABELS[k] || k}</option>`).join('')}
+    </select>
+    <input type="number" class="t-ox" value="${t.offsetX}" title="Décalage X (px)">
+    <input type="number" class="t-oy" value="${t.offsetY}" title="Décalage Y (px)">
+  </div>`;
     const bind = (sel, field, parse = v => v) => {
       div.querySelector(sel).addEventListener('input', e => {
         updateText(t.id, { [field]: parse(e.target.value) });
