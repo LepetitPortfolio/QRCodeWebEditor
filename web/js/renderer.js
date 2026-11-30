@@ -1,6 +1,10 @@
 // Toute la logique de dessin canvas, isolée
+import { texts, anchorPoints } from './texts.js';
+
+export let lastQRRect = { x: 0, y: 0, size: 0 };
+
 export function drawQR(canvas, r, opts) {
-  const { scale, marge, style, gradient, cGrad, texts = [] } = opts;
+  const { scale, marge, style, gradient, cGrad } = opts;
 
   const qrSize = (r.size + marge * 2) * scale;
   const pad = 10; // espace autour d'un texte
@@ -10,7 +14,8 @@ export function drawQR(canvas, r, opts) {
   for (const t of texts) {
     if (!t.enabled || !t.value.trim()) continue;
     const h = t.size + pad * 2;
-    bands[t.pos] = Math.max(bands[t.pos], h);
+    if (t.pos === 'top' || t.pos === 'bottom') bands[t.pos] = Math.max(bands[t.pos], h);
+    if (t.pos === 'left' || t.pos === 'right') bands[t.pos] = Math.max(bands[t.pos], h);
   }
 
   const W = qrSize + bands.left + bands.right;
@@ -26,6 +31,7 @@ export function drawQR(canvas, r, opts) {
 
   // --- QR code ---
   const ox = bands.left, oy = bands.top;
+  lastQRRect = { x: ox, y: oy, size: qrSize };
   const grad = hexToRgba(cGrad);
   for (let y = 0; y < r.size; y++) {
     for (let x = 0; x < r.size; x++) {
@@ -50,31 +56,23 @@ export function drawQR(canvas, r, opts) {
     }
   }
 
-  // --- Textes ---
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  // --- Textes positionnés par point d'accroche ---
+  drawTexts(ctx, lastQRRect);
+}
+
+export function drawTexts(ctx, qrRect) {
   for (const t of texts) {
     if (!t.enabled || !t.value.trim()) continue;
-    ctx.fillStyle = t.color;
-    ctx.font = `${t.size}px ${t.font}`;
-
-    if (t.pos === 'top') {
-      ctx.fillText(t.value, W / 2, bands.top / 2);
-    } else if (t.pos === 'bottom') {
-      ctx.fillText(t.value, W / 2, H - bands.bottom / 2);
-    } else if (t.pos === 'left') {
-      ctx.save();
-      ctx.translate(bands.left / 2, H / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText(t.value, 0, 0);
-      ctx.restore();
-    } else if (t.pos === 'right') {
-      ctx.save();
-      ctx.translate(W - bands.right / 2, H / 2);
-      ctx.rotate(Math.PI / 2);
-      ctx.fillText(t.value, 0, 0);
-      ctx.restore();
-    }
+    const a = anchorPoints[t.anchor] || anchorPoints['bottom'];
+    const px = qrRect.x + a.x * qrRect.size + (t.offsetX || 0);
+    const py = qrRect.y + a.y * qrRect.size + (t.offsetY || 0);
+    ctx.save();
+    ctx.font = `${t.size}px ${t.font || 'sans-serif'}`;
+    ctx.fillStyle = t.color || '#000';
+    ctx.textAlign = a.ha;
+    ctx.textBaseline = a.va;
+    ctx.fillText(t.value, px, py);
+    ctx.restore();
   }
 }
 

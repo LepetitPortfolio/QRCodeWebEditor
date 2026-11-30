@@ -349,3 +349,6 @@ button.secondary:hover { background: var(--surface-2); filter: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.text-item { display: flex; gap: 4px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+.text-item input[type="text"] { flex: 1; min-width: 80px; }

@@ -55,6 +55,38 @@ function addTextSlot(data = {}) {
 
 $('btnAddText').addEventListener('click', () => addTextSlot());
 
+import { texts, addText, removeText, updateText, anchorPoints } from './texts.js';
+
+function renderTextList() {
+  const list = document.getElementById('textList');
+  list.innerHTML = '';
+  for (const t of texts) {
+    const div = document.createElement('div');
+    div.className = 'text-item';
+    div.innerHTML = `
+      <input type="text" value="${t.content}" data-f="content">
+      <select data-f="anchor">
+        ${Object.keys(anchorPoints).map(k => `<option value="${k}" ${k===t.anchor?'selected':''}>${k}</option>`).join('')}
+      </select>
+      <input type="number" value="${t.offsetX}" data-f="offsetX" title="Décalage X" style="width:60px">
+      <input type="number" value="${t.offsetY}" data-f="offsetY" title="Décalage Y" style="width:60px">
+      <input type="color" value="${t.color}" data-f="color">
+      <button class="btn-del">🗑</button>`;
+    div.querySelectorAll('[data-f]').forEach(el => {
+      el.addEventListener('input', () => {
+        const f = el.dataset.f;
+        const v = (f==='offsetX'||f==='offsetY') ? parseInt(el.value)||0 : el.value;
+        updateText(t.id, { [f]: v });
+        update(); // re-render preview
+      });
+    });
+    div.querySelector('.btn-del').addEventListener('click', () => { removeText(t.id); renderTextList(); update(); });
+    list.appendChild(div);
+  }
+}
+document.getElementById('btnAddText').addEventListener('click', () => { addText(); renderTextList(); update(); });
+renderTextList();
+
 // deux textes par défaut
 addTextSlot({ pos: 'top', value: 'Scannez-moi !' });
 addTextSlot({ pos: 'bottom', value: 'www.monsite.fr' });
@@ -92,7 +124,7 @@ initQRService()
     document.querySelectorAll('#qrText,#qrLevel,#qrStyle,#qrScale,#qrMarge,#cDark,#cBg,#cGrad')
       .forEach(el => el.addEventListener('input', update));
     $('btnPNG').addEventListener('click', () => downloadPNG(canvas));
-    $('btnSVG').addEventListener('click', () => downloadSVG(canvas));
+    $('btnSVG').addEventListener('click', () => downloadSVG(canvas, lastResult, lastOpts));
     update();
   })
   .catch(err => {
