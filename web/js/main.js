@@ -1,3 +1,4 @@
+import { exportConfig, importConfig } from './config.js';
 import { initQRService, generate } from './qr-service.js';
 import { drawQR } from './renderer.js';
 import { downloadPNG, downloadSVG } from './exporters.js';
@@ -134,6 +135,18 @@ initQRService()
     $('btnPNG').addEventListener('click', () => downloadPNG(canvas));
     $('btnSVG').addEventListener('click', () => downloadSVG(canvas, lastResult, lastOpts));
     update();
+    $('btnExport').addEventListener('click', exportConfig);
+    $('btnImport').addEventListener('click', () => $('fileImport').click());
+    $('fileImport').addEventListener('change', e => {
+      if (e.target.files[0]) {
+        importConfig(e.target.files[0], () => {
+          syncGradRow();
+          renderTextList();
+          update();
+        });
+      }
+      e.target.value = ''; // permet de réimporter le même fichier
+    });
   })
   .catch(err => {
     console.error("Échec de l'initialisation WASM :", err);
