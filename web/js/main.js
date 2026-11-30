@@ -64,7 +64,7 @@ function renderTextList() {
         update();
       });
     };
-    bind('.t-enable', 'enabled', v => div.querySelector('.t-enable').checked);
+    bind('.t-enable', 'enabled', () => div.querySelector('.t-enable').checked);
     bind('.t-anchor', 'anchor');
     bind('.t-value', 'content');
     bind('.t-font', 'font');
@@ -110,7 +110,7 @@ function update() {
     };
     lastResult = r;
     lastOpts = opts;
-    drawQR(canvas, r, opts); // les textes sont lus via texts.js dans renderer.js
+    drawQR(canvas, r, opts);
   } catch (e) {
     console.error('Erreur génération QR :', e);
   }

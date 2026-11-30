@@ -3,17 +3,15 @@ import { texts, anchorPoints } from './texts.js';
 
 export let lastQRRect = { x: 0, y: 0, size: 0 };
 
-export function drawQR(canvas, r, opts) 
-{
+export function drawQR(canvas, r, opts) {
   const { scale, marge, style, gradient, cGrad } = opts;
 
   const qrSize = (r.size + marge * 2) * scale;
   const pad = 10; // espace autour d'un texte
 
-  // bandes selon le point d'accroche (anchor), pas l'ancien "pos"
+  // bandes selon le point d'accroche (anchor)
   const bands = { top: 0, bottom: 0, left: 0, right: 0 };
-  for (const t of texts) 
-  {
+  for (const t of texts) {
     if (!t.enabled || !t.content?.trim()) continue;
     const h = t.size + pad * 2 + Math.abs(t.offsetY || 0);
     const w = h; // approx pour gauche/droite
@@ -22,8 +20,6 @@ export function drawQR(canvas, r, opts)
     if (a.startsWith('bottom')) bands.bottom = Math.max(bands.bottom, h);
     if (a.includes('left'))     bands.left   = Math.max(bands.left, w);
     if (a.includes('right'))    bands.right  = Math.max(bands.right, w);
-    if (a === 'left')           bands.left   = Math.max(bands.left, w);
-    if (a === 'right')          bands.right  = Math.max(bands.right, w);
   }
   const W = qrSize + bands.left + bands.right;
   const H = qrSize + bands.top + bands.bottom;
@@ -78,7 +74,7 @@ export function drawTexts(ctx, qrRect) {
     ctx.fillStyle = t.color || '#000';
     ctx.textAlign = a.ha;
     ctx.textBaseline = a.va;
-    ctx.fillText(t.content, px, py);   // ← content, pas value
+    ctx.fillText(t.content, px, py);
     ctx.restore();
   }
 }

@@ -10,17 +10,19 @@ export const anchorPoints = {
   'left':         { x: 0.0, y: 0.5, ha: 'right', va: 'middle' },
 };
 
-export const texts = []; // { id, content, anchor, offsetX, offsetY, size, color }
+export const texts = []; // { id, enabled, content, anchor, offsetX, offsetY, size, font, color }
 
 let nextId = 1;
 export function addText(data = {}) {
   const t = {
     id: nextId++,
+    enabled: data.enabled ?? true,          // ✅ AJOUTÉ : sinon !t.enabled bloque tout
     content: data.content ?? 'Nouveau texte',
     anchor: data.anchor ?? 'bottom',
     offsetX: data.offsetX ?? 0,
     offsetY: data.offsetY ?? 10,
     size: data.size ?? 16,
+    font: data.font ?? 'Arial',             // ✅ AJOUTÉ : champ font par défaut
     color: data.color ?? '#000000',
   };
   texts.push(t);
