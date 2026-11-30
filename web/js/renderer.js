@@ -3,21 +3,28 @@ import { texts, anchorPoints } from './texts.js';
 
 export let lastQRRect = { x: 0, y: 0, size: 0 };
 
-export function drawQR(canvas, r, opts) {
+export function drawQR(canvas, r, opts) 
+{
   const { scale, marge, style, gradient, cGrad } = opts;
 
   const qrSize = (r.size + marge * 2) * scale;
   const pad = 10; // espace autour d'un texte
 
-  // hauteur/largeur des bandes selon les textes actifs
+  // bandes selon le point d'accroche (anchor), pas l'ancien "pos"
   const bands = { top: 0, bottom: 0, left: 0, right: 0 };
-  for (const t of texts) {
-    if (!t.enabled || !t.value.trim()) continue;
-    const h = t.size + pad * 2;
-    if (t.pos === 'top' || t.pos === 'bottom') bands[t.pos] = Math.max(bands[t.pos], h);
-    if (t.pos === 'left' || t.pos === 'right') bands[t.pos] = Math.max(bands[t.pos], h);
+  for (const t of texts) 
+  {
+    if (!t.enabled || !t.content?.trim()) continue;
+    const h = t.size + pad * 2 + Math.abs(t.offsetY || 0);
+    const w = h; // approx pour gauche/droite
+    const a = t.anchor || 'bottom';
+    if (a.startsWith('top'))    bands.top    = Math.max(bands.top, h);
+    if (a.startsWith('bottom')) bands.bottom = Math.max(bands.bottom, h);
+    if (a.includes('left'))     bands.left   = Math.max(bands.left, w);
+    if (a.includes('right'))    bands.right  = Math.max(bands.right, w);
+    if (a === 'left')           bands.left   = Math.max(bands.left, w);
+    if (a === 'right')          bands.right  = Math.max(bands.right, w);
   }
-
   const W = qrSize + bands.left + bands.right;
   const H = qrSize + bands.top + bands.bottom;
 
@@ -62,7 +69,7 @@ export function drawQR(canvas, r, opts) {
 
 export function drawTexts(ctx, qrRect) {
   for (const t of texts) {
-    if (!t.enabled || !t.value.trim()) continue;
+    if (!t.enabled || !t.content?.trim()) continue;
     const a = anchorPoints[t.anchor] || anchorPoints['bottom'];
     const px = qrRect.x + a.x * qrRect.size + (t.offsetX || 0);
     const py = qrRect.y + a.y * qrRect.size + (t.offsetY || 0);
@@ -71,7 +78,7 @@ export function drawTexts(ctx, qrRect) {
     ctx.fillStyle = t.color || '#000';
     ctx.textAlign = a.ha;
     ctx.textBaseline = a.va;
-    ctx.fillText(t.value, px, py);
+    ctx.fillText(t.content, px, py);   // ← content, pas value
     ctx.restore();
   }
 }

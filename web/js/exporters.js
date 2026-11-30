@@ -23,12 +23,12 @@ export function downloadSVG(canvas, r, opts) {
 
   // textes avec points d'accroche
   for (const t of texts) {
-    if (!t.enabled || !t.value.trim()) continue;
+    if (!t.enabled || !t.content.trim()) continue;
     const a = anchorPoints[t.anchor] || anchorPoints['bottom'];
     const px = qrRect.x + a.x * qrRect.size + (t.offsetX || 0);
     const py = qrRect.y + a.y * qrRect.size + (t.offsetY || 0);
     const anchor = a.ha === 'left' ? 'start' : a.ha === 'right' ? 'end' : 'middle';
-    body += `<text x="${px}" y="${py}" font-size="${t.size}" font-family="${t.font || 'sans-serif'}" fill="${t.color}" text-anchor="${anchor}" dominant-baseline="middle">${escapeXml(t.value)}</text>`;
+    body += `<text x="${px}" y="${py}" font-size="${t.size}" font-family="${t.font || 'sans-serif'}" fill="${t.color}" text-anchor="${anchor}" dominant-baseline="middle">${escapeXml(t.content)}</text>`;
   }
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${canvas.width} ${canvas.height}">${body}</svg>`;
