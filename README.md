@@ -51,216 +51,25 @@ index.html  (script de détection PC/mobile dans le <head>)
 ## 📁 Structure du projet
 
 ```
-The user asks to update with the repo and update the README. Let me fetch the repo structure and README.
-
-Je me mets à jour avec le dépôt et je récupère le README actuel.
-GitHub·Get File Contents
-Arguments
-Owner
-LepetitPortfolio
-Path
-Repo
-QRCodeWebEditor
-Réponse
-Download Url	Git Url	Html Url	Name	Path	Sha	Size	Type	Url
-https://raw.githubusercontent.com/LepetitPortfolio/QRCodeWebEditor/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/.gitattributes
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/blobs/dfe0770424b2a19faf507a501ebfc23be8f54e7b
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/blob/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/.gitattributes
-	
-.gitattributes
-	
-.gitattributes
-	
-dfe0770424b2a19faf507a501ebfc23be8f54e7b
-	
-66
-	
-file
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/.gitattributes?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-https://raw.githubusercontent.com/LepetitPortfolio/QRCodeWebEditor/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/.gitignore
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/blobs/f3cc63fd07e1833f2c9b6556a30757ea896dca14
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/blob/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/.gitignore
-	
-.gitignore
-	
-.gitignore
-	
-f3cc63fd07e1833f2c9b6556a30757ea896dca14
-	
-17
-	
-file
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/.gitignore?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-https://raw.githubusercontent.com/LepetitPortfolio/QRCodeWebEditor/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/CMakeLists.txt
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/blobs/4250c81483242c8862ae25787995e259467b3c6d
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/blob/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/CMakeLists.txt
-	
-CMakeLists.txt
-	
-CMakeLists.txt
-	
-4250c81483242c8862ae25787995e259467b3c6d
-	
-733
-	
-file
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/CMakeLists.txt?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-https://raw.githubusercontent.com/LepetitPortfolio/QRCodeWebEditor/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/README.md
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/blobs/434f1f873040bffbfd9acccd63f204c4c8c0c33f
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/blob/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/README.md
-	
-README.md
-	
-README.md
-	
-434f1f873040bffbfd9acccd63f204c4c8c0c33f
-	
-4880
-	
-file
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/README.md?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-https://raw.githubusercontent.com/LepetitPortfolio/QRCodeWebEditor/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/Start.bat
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/blobs/f3c4e3bb47b73458b348c74bc66973cc05518616
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/blob/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/Start.bat
-	
-Start.bat
-	
-Start.bat
-	
-f3c4e3bb47b73458b348c74bc66973cc05518616
-	
-1931
-	
-file
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/Start.bat?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-https://raw.githubusercontent.com/LepetitPortfolio/QRCodeWebEditor/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/Start.sh
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/blobs/f6ca02885165cbbc79e56addfa64119bf7c6a591
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/blob/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/Start.sh
-	
-Start.sh
-	
-Start.sh
-	
-f6ca02885165cbbc79e56addfa64119bf7c6a591
-	
-870
-	
-file
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/Start.sh?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-—
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/trees/c214888b1e46c5c6ae9949f01a9d62722ee0da5a
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/tree/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/cmake
-	
-cmake
-	
-cmake
-	
-c214888b1e46c5c6ae9949f01a9d62722ee0da5a
-	
-0
-	
-dir
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/cmake?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-—
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/trees/bcef0eda7a80f0c10e505c9e8c75886c0e67223a
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/tree/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/wasm
-	
-wasm
-	
-wasm
-	
-bcef0eda7a80f0c10e505c9e8c75886c0e67223a
-	
-0
-	
-dir
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/wasm?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-—
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/git/trees/12d202a0cabb7ec1d15f65090bd3b515550f595c
-	
-https://github.com/LepetitPortfolio/QRCodeWebEditor/tree/d597182bf646efcb9f3a067e578e1e7f3eadfe1c/web
-	
-web
-	
-web
-	
-12d202a0cabb7ec1d15f65090bd3b515550f595c
-	
-0
-	
-dir
-	
-https://api.github.com/repos/LepetitPortfolio/QRCodeWebEditor/contents/web?ref=d597182bf646efcb9f3a067e578e1e7f3eadfe1c
-MD
-README.md
-Terminé
-
-The user wants me to update the README based on the current repo state. Let me check the web directory structure to see current files (css files, js files) to make the README accurate.
-
-Je vérifie la structure actuelle du dossier web pour que le README soit exact :
-GitHub·Get File Contents
-Arguments
-Fields
-#1
-name
-#2
-path
-#3
-type
-Owner
-LepetitPortfolio
-Path
-web
-Repo
-QRCodeWebEditor
-Réponse
-Name	Path	Type
-css
-	
-web/css
-	
-dir
-index.html
-	
-web/index.html
-	
-file
-js
-	
-web/js
-	
-dir
-tools
-	
-web/tools
-	
-dir
-Terminé
+QRCodeWebEditor/
+├── CMakeLists.txt                 # Build WASM (Emscripten, C++17)
+├── Start.bat                      # Build + serveur local (Windows)
+├── Start.sh                       # Build + serveur local (Linux/macOS)
+├── cmake/
+│   └── FetchQRCodeGenerator.cmake # Récupère QRCodeGenerator (FetchContent)
+├── wasm/
+│   └── bindings.cpp               # Bindings embind (C++ → JS)
+├── external/qrcodegen/            # Cloné par Start.bat (hors git)
+└── web/
+    ├── index.html                 # inclut le script de détection PC/mobile
+    ├── css/
+    │   ├── style-pc.css           # mise en page desktop (max-width 1100px, 2 colonnes)
+    │   └── style-mobile.css       # mise en page smartphone (100 % largeur, colonne unique)
+    ├── js/                        # main.js, qr-service.js, renderer.js, texts.js, config.js, exporters.js
+    └── tools/
+        ├── qrcode.js              # Généré (glue Emscripten)
+        └── qrcode.wasm            # Généré (module WASM)
+```
 
 The user wants me to update the README based on the current repo state. Key changes: two CSS files (style-pc.css, style-mobile.css) with JS detection instead of single style.css. I should produce the updated README. The user asked to "mettre à jour le Fichier Readme" — but I shouldn't modify the repo without explicit request to push. They said "te mettre à jour avec le dépôt afin de mettre à jour le fichier README" — ambiguous whether to push. Safer: provide the updated README content. Actually "mettre à jour le fichier README stp" could mean update it in the repo. But rules say never modify unless explicitly requested — they did request updating the README. However I don't have a tool to write files to GitHub listed. I only have read tools. So I'll provide the updated README content for them to commit.
 
