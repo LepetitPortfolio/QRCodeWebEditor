@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <title>QR Code Web Editor</title>
-  <link rel="stylesheet" href="css/style.css">
+   <!-- 🔀 Détection PC / smartphone en JS : charge UNE seule feuille de style -->
+  <script>
+    (function () {
+      var isMobile = window.matchMedia('(max-width: 820px)').matches
+                  || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = isMobile ? 'css/style-mobile.css' : 'css/style-pc.css';
+      document.head.appendChild(link);
+    })();
+  </script>
 </head>
 <body>
   <header>

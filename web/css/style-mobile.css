@@ -1,0 +1,187 @@
+/* ============================================================
+   📱 QRCodeWebEditor — style-mobile.css
+   Chargé uniquement quand JS détecte un smartphone
+   ============================================================ */
+
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f3f9;
+  --text: #171a23;
+  --text-soft: #5c6376;
+  --border: #e3e6ef;
+  --accent: #5b5bd6;
+  --accent-soft: #ececfd;
+  --accent-2: #e8508a;
+  --danger: #e05252;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(23,26,35,.04), 0 8px 24px rgba(23,26,35,.06);
+}
+body.dark {
+  --bg: #0f1117;
+  --surface: #171a22;
+  --surface-2: #1e2230;
+  --text: #e9ebf2;
+  --text-soft: #9aa1b5;
+  --border: #2a2f3f;
+  --accent: #8b8bf0;
+  --accent-soft: #26284a;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;          /* hauteur libre, page scrollable */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  transition: background .25s, color .25s;
+}
+
+/* ===== Header ===== */
+header {
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+header h1 { font-size: 1rem; font-weight: 700; }
+.dark-toggle {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; font-size: 1rem;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+}
+
+/* ===== Layout : UNE SEULE colonne, preview en haut ===== */
+.layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.right { order: -1; }          /* 👈 preview + boutons AVANT les réglages */
+
+.left, .right { max-width: 100%; padding: 0; }
+
+.left-bottom {
+  display: grid;
+  grid-template-columns: 1fr;  /* Apparence et Couleurs empilés */
+  gap: 12px;
+}
+
+/* ===== Panneaux (identique au PC) ===== */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.panel h2 {
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-soft); margin-bottom: 12px;
+}
+.panel textarea, .panel select,
+.panel input[type=number], .panel input[type=text] {
+  width: 100%; margin-top: 4px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2); color: var(--text);
+  font: inherit; font-size: .95rem;   /* un peu plus gros pour le tactile */
+}
+.panel textarea:focus, .panel select:focus, .panel input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.panel label {
+  display: block; font-size: .82rem; font-weight: 500;
+  color: var(--text-soft); margin-top: 10px;
+}
+.panel label:first-of-type { margin-top: 0; }
+
+.couleurs label { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.couleurs input[type=color] {
+  width: 42px; height: 30px; border: 1px solid var(--border);
+  border-radius: 8px; padding: 2px; background: var(--surface); cursor: pointer;
+}
+
+/* ===== Preview ===== */
+.preview {
+  width: 100%; display: flex; flex-direction: column; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px;
+}
+#qrCanvas { image-rendering: pixelated; max-width: 100%; height: auto; border-radius: 8px; }
+
+/* ===== Boutons : 2 par ligne ===== */
+.actions {
+  width: 100%; display: flex; flex-wrap: wrap; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px;
+}
+.actions button { flex: 1 1 45%; padding: 12px; }
+
+button {
+  border: none; border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+button.secondary {
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+}
+
+/* ===== Textes autour du QR (identique structure) ===== */
+#textList { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.textes h2 { display: flex; justify-content: space-between; align-items: center; }
+.btn-add {
+  flex: none; width: 30px; height: 30px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; font-size: 15px; background: var(--accent); color: #fff;
+}
+.text-item {
+  display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; background: var(--surface-2);
+}
+.text-item .slot-head { display: flex; align-items: center; gap: 8px; }
+.text-item .slot-head .t-value {
+  flex: 1; min-width: 0; margin-top: 0; padding: 9px 12px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--text); font-size: .9rem;
+}
+.text-item .slot-head .btn-del {
+  flex: none; width: 30px; height: 30px; border: none; border-radius: 8px;
+  background: transparent; color: var(--danger); font-size: 1.05rem; cursor: pointer;
+}
+.text-item .txt-opts, .text-item .txt-pos { display: flex; align-items: center; gap: 6px; }
+.text-item .txt-opts .t-font, .text-item .txt-pos .t-anchor { flex: 1; min-width: 0; margin-top: 0; }
+.text-item .txt-opts .t-size, .text-item .txt-pos .t-ox, .text-item .txt-pos .t-oy {
+  width: 56px; flex: none; margin-top: 0; padding: 8px 4px; text-align: center;
+  font-weight: 700; font-size: .85rem; color: var(--text);
+  background: var(--surface); border: 1.5px solid var(--accent); border-radius: 8px;
+}
+.text-item .txt-opts .t-color {
+  width: 34px; height: 30px; flex: none;
+  border: 1px solid var(--border); border-radius: 8px; padding: 2px;
+  background: var(--surface); cursor: pointer;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px; font-size: .78rem; color: var(--text-soft);
+  border-top: 1px solid var(--border);
+}
+.site-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.site-footer .sep { opacity: .5; }
+
+.hidden { display: none !important; }
