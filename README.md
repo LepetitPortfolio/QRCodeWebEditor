@@ -23,49 +23,6 @@ Le moteur de génération est du **C++17 compilé en WebAssembly** via Emscripte
 ---
 
 ## 🏗️ Architecture
-
-The user asks to update with the repo and update the README. Let me fetch the repo structure and README.
-
-Je me mets à jour avec le dépôt et je récupère le README actuel.
-MD
-README.md
-Terminé
-
-The user wants me to update the README based on the current repo state. Let me check the web directory structure to see current files (css files, js files) to make the README accurate.
-
-Je vérifie la structure actuelle du dossier web pour que le README soit exact :
-Terminé
-
-The user wants me to update the README based on the current repo state. Key changes: two CSS files (style-pc.css, style-mobile.css) with JS detection instead of single style.css. I should produce the updated README. The user asked to "mettre à jour le Fichier Readme" — but I shouldn't modify the repo without explicit request to push. They said "te mettre à jour avec le dépôt afin de mettre à jour le fichier README" — ambiguous whether to push. Safer: provide the updated README content. Actually "mettre à jour le fichier README stp" could mean update it in the repo. But rules say never modify unless explicitly requested — they did request updating the README. However I don't have a tool to write files to GitHub listed. I only have read tools. So I'll provide the updated README content for them to commit.
-
-Voici le README.md mis à jour selon l'état actuel du dépôt (notamment la détection JS PC/mobile avec deux feuilles de style) :
-
-# 🎨 QRCodeWebEditor
-
-Éditeur graphique de QR codes, directement dans le navigateur.
-Le moteur de génération est du **C++17 compilé en WebAssembly** via Emscripten, et s'appuie sur la bibliothèque [QRCodeGenerator](https://github.com/LepetitPortfolio/QRCodeGenerator).
-
-> 🌐 **Une version en ligne est disponible ici** : [🎨 QR Code Web Editor](https://simon-lepetit.pages-perso.free.fr/QRCodeWebEditor/) — essayez l'éditeur sans rien installer.
-
----
-
-## ✨ Fonctionnalités
-
-- Génération de QR code en temps réel pendant la saisie
-- Niveau de correction d'erreur : L (7 %) / M (15 %) / Q (25 %) / H (30 %)
-- Couleurs personnalisables : modules, fond, dégradé optionnel
-- Styles de modules : carrés, points, arrondis
-- Échelle et marge réglables
-- **Textes personnalisés autour du QR code** : nombre illimité, 8 points d'accroche (coins, côtés, haut, bas), police, taille, couleur et décalage X/Y réglables par texte
-- **Export / import de la configuration en JSON** (contenu, couleurs, textes, mode sombre)
-- Export **PNG** et **SVG vectoriel** (rects et textes réels, pas une image bitmap)
-- Mode sombre 🌙 (mémorisé dans `localStorage`)
-- **Affichage adaptatif PC / smartphone** : détection en JavaScript (`matchMedia` + `userAgent`) qui charge `style-pc.css` ou `style-mobile.css` ; en version mobile, la largeur maximale du site s'adapte à 100 % de l'écran
-
----
-
-## 🏗️ Architecture
-
 ```
 Navigateur                              WebAssembly
 ──────────                              ───────────
@@ -149,19 +106,19 @@ Ouvre ensuite : http://localhost:8080
 
 ## 🔧 Build manuel
 
-# 1. Récupérer la bibliothèque
+ 1. Récupérer la bibliothèque
 git clone https://github.com/LepetitPortfolio/QRCodeGenerator.git external/qrcodegen
 
-# 2. Activer Emscripten
+ 2. Activer Emscripten
 source  $ EMSDK/emsdk_env.sh        # ou emsdk_env.bat sous Windows
 
-# 3. Configurer + compiler
+ 3. Configurer + compiler
 emcmake cmake -B build -S . -G Ninja \
   -DFETCHCONTENT_SOURCE_DIR_QRCODEGEN= $ PWD/external/qrcodegen \
   -DCMAKE_HAVE_LIBC_PTHREAD=TRUE
 cmake --build build --target qrcode
 
-# 4. Copier les artefacts et servir
+ 4. Copier les artefacts et servir
 cp build/qrcode.js build/qrcode.wasm web/tools/
 cd web && python3 -m http.server 8080
 
