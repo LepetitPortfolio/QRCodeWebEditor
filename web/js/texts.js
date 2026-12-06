@@ -16,18 +16,22 @@ let nextId = 1;
 export function addText(data = {}) {
   const t = {
     id: nextId++,
-    enabled: data.enabled ?? true,          // ✅ AJOUTÉ : sinon !t.enabled bloque tout
+    enabled: data.enabled ?? true,
     content: data.content ?? 'Nouveau texte',
     anchor: data.anchor ?? 'bottom',
     offsetX: data.offsetX ?? 0,
     offsetY: data.offsetY ?? 10,
     size: data.size ?? 16,
-    font: data.font ?? 'Arial',             // ✅ AJOUTÉ : champ font par défaut
+    font: data.font ?? 'Arial',
     color: data.color ?? '#000000',
+    icon: data.icon ?? '',            // ex : '➡️', '🔗', '⭐'
+    iconPos: data.iconPos ?? 'none',  // 'none' | 'before' | 'after'
+    iconScale: data.iconScale ?? 1,   // taille relative à la police du texte
   };
   texts.push(t);
   return t;
 }
+
 export function removeText(id) {
   const i = texts.findIndex(t => t.id === id);
   if (i >= 0) texts.splice(i, 1);

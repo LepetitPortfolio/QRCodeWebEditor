@@ -69,6 +69,15 @@ function renderTextList() {
     </select>
     <input type="number" class="t-ox" value="${t.offsetX}" title="Décalage X (px)">
     <input type="number" class="t-oy" value="${t.offsetY}" title="Décalage Y (px)">
+  </div>
+  <div class="txt-icon">
+    <input type="text" class="t-icon" value="${t.icon}" placeholder="➡️" maxlength="4" title="Icône (emoji ou caractère)">
+    <select class="t-iconpos" title="Position de l'icône">
+      <option value="none" ${t.iconPos === 'none' ? 'selected' : ''}>🚫 Sans icône</option>
+      <option value="before" ${t.iconPos === 'before' ? 'selected' : ''}>⬅️ Avant le texte</option>
+      <option value="after" ${t.iconPos === 'after' ? 'selected' : ''}>➡️ Après le texte</option>
+    </select>
+    <input type="number" class="t-iconscale" value="${t.iconScale}" min="0.5" max="3" step="0.1" title="Taille de l'icône (relative)">
   </div>`;
     const bind = (sel, field, parse = v => v) => {
       div.querySelector(sel).addEventListener('input', e => {
@@ -84,6 +93,9 @@ function renderTextList() {
     bind('.t-ox', 'offsetX', v => parseInt(v) || 0);
     bind('.t-oy', 'offsetY', v => parseInt(v) || 0);
     bind('.t-color', 'color');
+    bind('.t-icon', 'icon');
+    bind('.t-iconpos', 'iconPos');
+    bind('.t-iconscale', 'iconScale', v => parseFloat(v) || 1);
     div.querySelector('.btn-del').addEventListener('click', () => {
       removeText(t.id);
       renderTextList();

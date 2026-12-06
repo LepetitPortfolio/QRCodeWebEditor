@@ -188,3 +188,8 @@ button.secondary {
 .site-footer .sep { opacity: .5; }
 
 .hidden { display: none !important; }
+
+.text-item .txt-icon { display: flex; align-items: center; gap: 6px; }
+.text-item .txt-icon .t-icon { width: 52px; flex: none; text-align: center; }
+.text-item .txt-icon .t-iconpos { flex: 1; min-width: 0; margin-top: 0; }
+.text-item .txt-icon .t-iconscale { width: 56px; flex: none; margin-top: 0; }

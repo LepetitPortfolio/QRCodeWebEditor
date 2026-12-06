@@ -15,6 +15,26 @@ export function downloadSVG(canvas, r, opts) {
   for (let y = 0; y < r.size; y++) {
     for (let x = 0; x < r.size; x++) {
       if (!r.matrix.get(y * r.size + x)) continue;
+
+      if (t.icon && t.iconPos !== 'none') 
+      {
+        const iconSize = Math.round(t.size * (t.iconScale || 1));
+        const gap = Math.round(t.size * 0.35);
+        // largeur approximative du texte en SVG (même heuristique)
+        const textW = t.content.length * t.size * 0.55;
+        let ix = px;
+        if (t.iconPos === 'before') {
+          if (a.ha === 'left')   ix = px - gap - iconSize;
+          if (a.ha === 'right')  ix = px + gap;
+          if (a.ha === 'center') ix = px - textW / 2 - gap - iconSize;
+        } else {
+          if (a.ha === 'left')   ix = px + textW + gap;
+          if (a.ha === 'right')  ix = px + gap;
+          if (a.ha === 'center') ix = px + textW / 2 + gap;
+        }
+        body += `<text x="${ix}" y="${py}" font-size="${iconSize}" text-anchor="${anchor}" dominant-baseline="middle">${escapeXml(t.icon)}</text>`;
+      }
+
       const px = qrRect.x + (x + marge) * scale;
       const py = qrRect.y + (y + marge) * scale;
       body += `<rect x="${px}" y="${py}" width="${scale}" height="${scale}" fill="rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})"/>`;

@@ -11,10 +11,12 @@ export function drawQR(canvas, r, opts) {
 
   // bandes selon le point d'accroche (anchor)
   const bands = { top: 0, bottom: 0, left: 0, right: 0 };
-  for (const t of texts) {
+  for (const t of texts) 
+    {
     if (!t.enabled || !t.content?.trim()) continue;
+    const iconW = (t.icon && t.iconPos !== 'none') ? Math.round(t.size * (t.iconScale || 1)) + Math.round(t.size * 0.35) : 0;
     const h = t.size + pad * 2 + Math.abs(t.offsetY || 0);
-    const w = h; // approx pour gauche/droite
+    const w = h + iconW;
     const a = t.anchor || 'bottom';
     if (a.startsWith('top'))    bands.top    = Math.max(bands.top, h);
     if (a.startsWith('bottom')) bands.bottom = Math.max(bands.bottom, h);
@@ -69,11 +71,34 @@ export function drawTexts(ctx, qrRect) {
     const a = anchorPoints[t.anchor] || anchorPoints['bottom'];
     const px = qrRect.x + a.x * qrRect.size + (t.offsetX || 0);
     const py = qrRect.y + a.y * qrRect.size + (t.offsetY || 0);
+
     ctx.save();
     ctx.font = `${t.size}px ${t.font || 'sans-serif'}`;
     ctx.fillStyle = t.color || '#000';
     ctx.textAlign = a.ha;
     ctx.textBaseline = a.va;
+
+    const hasIcon = t.icon && t.iconPos !== 'none';
+    const iconSize = Math.round(t.size * (t.iconScale || 1));
+    const gap = hasIcon ? Math.round(t.size * 0.35) : 0;
+
+    if (hasIcon) {
+      const textW = ctx.measureText(t.content).width;
+      ctx.font = `${iconSize}px sans-serif`;
+      // position de l'icône selon ha et iconPos
+      let ix = px;
+      if (t.iconPos === 'before') {
+        if (a.ha === 'left')   ix = px - gap - iconSize;
+        if (a.ha === 'right')  ix = px + gap;
+        if (a.ha === 'center') ix = px - textW / 2 - gap - iconSize;
+      } else { // after
+        if (a.ha === 'left')   ix = px + textW + gap;
+        if (a.ha === 'right')  ix = px + gap;
+        if (a.ha === 'center') ix = px + textW / 2 + gap;
+      }
+      ctx.fillText(t.icon, ix, py);
+      ctx.font = `${t.size}px ${t.font || 'sans-serif'}`;
+    }
     ctx.fillText(t.content, px, py);
     ctx.restore();
   }

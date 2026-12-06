@@ -4,8 +4,8 @@ setlocal EnableDelayedExpansion
 REM ============================================
 REM  CONFIGURATION
 REM ============================================
-set "EMSDK_PATH=D:\Logiciels\emsdk"
-set "CMAKE_BIN=D:\Logiciels\CMake\bin"
+set "EMSDK_PATH=D:\Logiciel\emsdk"
+set "CMAKE_BIN=D:\Logiciel\CMake\bin"
 set "NINJA_BIN=%CMAKE_BIN%\ninja.exe"
 set "QRCODEGEN_DIR=%CD%\external\qrcodegen"
 REM ============================================
