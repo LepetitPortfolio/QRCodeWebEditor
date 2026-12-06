@@ -66,7 +66,8 @@ export function drawQR(canvas, r, opts) {
   drawTexts(ctx, lastQRRect);
 }
 
-export function drawTexts(ctx, qrRect) {
+export function drawTexts(ctx, qrRect) 
+{
   for (const t of texts) {
     if (!t.enabled || !t.content?.trim()) continue;
     const a = anchorPoints[t.anchor] || anchorPoints['bottom'];
@@ -92,7 +93,8 @@ export function drawTexts(ctx, qrRect) {
       if (a.ha === 'left')        tx = px + (t.iconPos === 'before' || t.iconPos === 'both' ? shift : 0);
       else if (a.ha === 'right')  tx = px - (t.iconPos === 'after'  || t.iconPos === 'both' ? shift : 0);
       else                        tx = px; // center : géré via textAlign, on décale manuellement
-      if (a.ha === 'center') {
+      if (a.ha === 'center') 
+      {
         if (t.iconPos === 'before') tx = px - shift;
         else if (t.iconPos === 'after') tx = px + shift;
       }
