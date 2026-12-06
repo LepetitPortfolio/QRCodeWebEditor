@@ -25,7 +25,7 @@ export function addText(data = {}) {
     font: data.font ?? 'Arial',
     color: data.color ?? '#000000',
     icon: data.icon ?? '',            // ex : '➡️', '🔗', '⭐'
-    iconPos: data.iconPos ?? 'none',  // 'none' | 'before' | 'after'
+    iconPos: data.iconPos ?? 'none',  // 'none' | 'before' | 'after' | 'both'
     iconScale: data.iconScale ?? 1,   // taille relative à la police du texte
   };
   texts.push(t);

@@ -20,19 +20,31 @@ export function downloadSVG(canvas, r, opts) {
       {
         const iconSize = Math.round(t.size * (t.iconScale || 1));
         const gap = Math.round(t.size * 0.35);
-        // largeur approximative du texte en SVG (même heuristique)
         const textW = t.content.length * t.size * 0.55;
-        let ix = px;
-        if (t.iconPos === 'before') {
-          if (a.ha === 'left')   ix = px - gap - iconSize;
-          if (a.ha === 'right')  ix = px + gap;
-          if (a.ha === 'center') ix = px - textW / 2 - gap - iconSize;
-        } else {
-          if (a.ha === 'left')   ix = px + textW + gap;
-          if (a.ha === 'right')  ix = px + gap;
-          if (a.ha === 'center') ix = px + textW / 2 + gap;
+        const both = t.iconPos === 'both';
+        const shift = both ? gap + iconSize : (gap + iconSize) / 2;
+        let tx = px;
+        if (a.ha === 'left')       tx = px + ((t.iconPos === 'before' || both) ? shift : 0);
+        else if (a.ha === 'right') tx = px - ((t.iconPos === 'after'  || both) ? shift : 0);
+        else if (t.iconPos === 'before') tx = px - shift;
+        else if (t.iconPos === 'after')  tx = px + shift;
+
+        const icon = (ix) => `<text x="${ix}" y="${py}" font-size="${iconSize}" text-anchor="${anchor}" dominant-baseline="middle">${escapeXml(t.icon)}</text>`;
+        if (t.iconPos === 'before' || both) 
+        {
+          let ix = a.ha === 'left' ? px - gap - iconSize : a.ha === 'right' ? tx + textW + gap : tx - textW / 2 - gap - iconSize;
+          body += icon(ix);
         }
-        body += `<text x="${ix}" y="${py}" font-size="${iconSize}" text-anchor="${anchor}" dominant-baseline="middle">${escapeXml(t.icon)}</text>`;
+        if (t.iconPos === 'after' || both) 
+        {
+          let ix = a.ha === 'left' ? tx + textW + gap : a.ha === 'right' ? px + gap : tx + textW / 2 + gap;
+          body += icon(ix);
+        }
+        body += `<text x="${tx}" y="${py}" font-size="${t.size}" font-family="${t.font || 'sans-serif'}" fill="${t.color}" text-anchor="${anchor}" dominant-baseline="middle">${escapeXml(t.content)}</text>`;
+      } 
+      else 
+      {
+        body += `<text x="${px}" y="${py}" ...>${escapeXml(t.content)}</text>`;
       }
 
       const px = qrRect.x + (x + marge) * scale;

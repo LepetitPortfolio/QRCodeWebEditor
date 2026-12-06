@@ -12,9 +12,10 @@ export function drawQR(canvas, r, opts) {
   // bandes selon le point d'accroche (anchor)
   const bands = { top: 0, bottom: 0, left: 0, right: 0 };
   for (const t of texts) 
-    {
+  {
     if (!t.enabled || !t.content?.trim()) continue;
-    const iconW = (t.icon && t.iconPos !== 'none') ? Math.round(t.size * (t.iconScale || 1)) + Math.round(t.size * 0.35) : 0;
+    const iconCount = !t.icon || t.iconPos === 'none' ? 0 : (t.iconPos === 'both' ? 2 : 1);
+    const iconW = iconCount * (Math.round(t.size * (t.iconScale || 1)) + Math.round(t.size * 0.35));
     const h = t.size + pad * 2 + Math.abs(t.offsetY || 0);
     const w = h + iconW;
     const a = t.anchor || 'bottom';
@@ -85,21 +86,39 @@ export function drawTexts(ctx, qrRect) {
     if (hasIcon) {
       const textW = ctx.measureText(t.content).width;
       ctx.font = `${iconSize}px sans-serif`;
-      // position de l'icône selon ha et iconPos
-      let ix = px;
-      if (t.iconPos === 'before') {
-        if (a.ha === 'left')   ix = px - gap - iconSize;
-        if (a.ha === 'right')  ix = px + gap;
-        if (a.ha === 'center') ix = px - textW / 2 - gap - iconSize;
-      } else { // after
-        if (a.ha === 'left')   ix = px + textW + gap;
-        if (a.ha === 'right')  ix = px + gap;
-        if (a.ha === 'center') ix = px + textW / 2 + gap;
+      // décalage du centre du texte si icône(s) présente(s)
+      const shift = t.iconPos === 'both' ? gap + iconSize : (gap + iconSize) / 2;
+      let tx = px;
+      if (a.ha === 'left')        tx = px + (t.iconPos === 'before' || t.iconPos === 'both' ? shift : 0);
+      else if (a.ha === 'right')  tx = px - (t.iconPos === 'after'  || t.iconPos === 'both' ? shift : 0);
+      else                        tx = px; // center : géré via textAlign, on décale manuellement
+      if (a.ha === 'center') {
+        if (t.iconPos === 'before') tx = px - shift;
+        else if (t.iconPos === 'after') tx = px + shift;
       }
-      ctx.fillText(t.icon, ix, py);
+
+      const drawIcon = (ix) => ctx.fillText(t.icon, ix, py);
+      if (t.iconPos === 'before' || t.iconPos === 'both') 
+      {
+        let ix = tx;
+        if (a.ha === 'left')   ix = px - gap - iconSize;
+        if (a.ha === 'right')  ix = tx + textW + gap;
+        if (a.ha === 'center') ix = tx - textW / 2 - gap - iconSize;
+        drawIcon(ix);
+      }
+      if (t.iconPos === 'after' || t.iconPos === 'both') 
+      {
+        let ix = tx;
+        if (a.ha === 'left')   ix = tx + textW + gap;
+        if (a.ha === 'right')  ix = px + gap;
+        if (a.ha === 'center') ix = tx + textW / 2 + gap;
+        drawIcon(ix);
+      }
       ctx.font = `${t.size}px ${t.font || 'sans-serif'}`;
+      ctx.fillText(t.content, tx, py);
+    } else {
+      ctx.fillText(t.content, px, py);
     }
-    ctx.fillText(t.content, px, py);
     ctx.restore();
   }
 }
