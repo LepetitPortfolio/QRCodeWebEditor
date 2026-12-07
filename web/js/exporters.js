@@ -40,8 +40,9 @@ export function downloadSVG(canvas, r, opts, name = 'qrcode') {
   trigger('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), safeName(name) + '.svg');
 }
 
-function escapeXml(s) {
-  return s.replace(/[<>&'"]/g, c => ({ '<': '<', '>': '>', '&': '&', "'": ''', '"': '"' }[c]));
+function escapeXml(s) 
+{
+  return s.replace(/[<>&'"]/g, c => ({ '<': '<', ... }[c]));
 }
 
 function trigger(href, filename) {

@@ -6,6 +6,7 @@ const $ = id => document.getElementById(id);
 export function exportConfig() {
   const config = {
     version: 1,
+    qrName: $('qrName').value,
     qrText: $('qrText').value,
     qrLevel: +$('qrLevel').value,
     qrStyle: $('qrStyle').value,
@@ -19,11 +20,13 @@ export function exportConfig() {
     texts: texts.map(t => ({ ...t })),
   };
 
+  // 👈 le fichier JSON téléchargé porte aussi le nom du QR
+  const safe = (config.qrName || '').trim().replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '-') || 'qr-config';
   const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'qr-config.json';
+  a.download = safe + '.json';
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -35,6 +38,7 @@ export function importConfig(file, onDone) {
       const cfg = JSON.parse(reader.result);
 
       // --- Champs QR ---
+      $('qrName').value = cfg.qrName ?? 'MonQRCode';
       $('qrText').value = cfg.qrText ?? '';
       $('qrLevel').value = cfg.qrLevel ?? 1;
       $('qrStyle').value = cfg.qrStyle ?? 'square';
@@ -51,10 +55,10 @@ export function importConfig(file, onDone) {
       $('darkToggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
 
       // --- Textes ---
-      texts.length = 0; // vide la liste
+      texts.length = 0;
       (cfg.texts || []).forEach(t => addText(t));
 
-      onDone(); // re-render + update
+      onDone();
     } catch (e) {
       alert('⚠️ Fichier JSON invalide : ' + e.message);
     }
