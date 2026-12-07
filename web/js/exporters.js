@@ -42,7 +42,7 @@ export function downloadSVG(canvas, r, opts, name = 'qrcode') {
 
 function escapeXml(s) 
 {
-  return s.replace(/[<>&'"]/g, c => ({ '<': '<', ... }[c]));
+  return s.replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
 }
 
 function trigger(href, filename) {

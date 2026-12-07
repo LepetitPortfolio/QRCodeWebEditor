@@ -1,89 +1,85 @@
-# 🎨 QRCodeWebEditor
+# QRCodeWebEditor
 
-Éditeur graphique de QR codes, directement dans le navigateur.
-Le moteur de génération est du **C++17 compilé en WebAssembly** via Emscripten, et s'appuie sur la bibliothèque [QRCodeGenerator](https://github.com/LepetitPortfolio/QRCodeGenerator).
+Éditeur graphique de QR codes exécuté dans le navigateur. Le calcul de la matrice QR est réalisé par un moteur C++17 compilé en WebAssembly avec Emscripten ; l’interface, la mise en forme et les exports sont pris en charge en JavaScript.
 
-> 🌐 **Une version en ligne est disponible ici** : [🎨 QR Code Web Editor](https://simon-lepetit.pages-perso.free.fr/QRCodeWebEditor/) — essayez l'éditeur sans rien installer.
+**Version en ligne :** [QR Code Web Editor](https://simon-lepetit.pages-perso.free.fr/QRCodeWebEditor/)
 
----
+## Fonctionnalités
 
-## ✨ Fonctionnalités
+- Génération d’un QR code à partir du contenu saisi et mise à jour de l’aperçu lors des changements.
+- Choix du niveau de correction d’erreur : **L (7 %), M (15 %), Q (25 %) ou H (30 %)**.
+- Nom du QR (`qrName`) utilisé pour nommer les téléchargements. Les noms sont nettoyés pour retirer les caractères interdits dans les noms de fichiers ; les espaces sont remplacés par des tirets.
+- Personnalisation de l’apparence : modules carrés, points, arrondis ou style **Metaballs**, taille, marge, couleurs des modules et du fond, avec option de dégradé.
+- Mode sombre/clair. Le choix effectué depuis le bouton est conservé dans le stockage local du navigateur.
+- Textes personnalisables autour du QR : ajout et suppression dynamiques, activation individuelle, contenu, police, taille, couleur et décalages X/Y.
+- **Huit points d’accroche** pour les textes : haut-gauche, haut, haut-droite, gauche, droite, bas-gauche, bas et bas-droite.
+- Icônes ou emojis attachés aux textes, affichables avant, après ou des deux côtés ; l’échelle relative de l’icône est réglable et conservée à deux décimales dans le panneau.
+- Export de l’image en **PNG** ou **SVG**, avec un nom de fichier dérivé de `qrName`.
+- Export et import de configuration **JSON**, comprenant notamment le nom et le contenu du QR, son niveau de correction, le style et les dimensions, les couleurs, l’option de dégradé, le mode sombre et la liste complète des textes (dont les icônes et leurs paramètres).
+- Interface adaptative : `index.html` détecte PC ou mobile via `matchMedia` et l’agent utilisateur pour charger la feuille de style correspondante.
 
-- Génération de QR code en temps réel pendant la saisie
-- Niveau de correction d'erreur : L (7 %) / M (15 %) / Q (25 %) / H (30 %)
-- Couleurs personnalisables : modules, fond, dégradé optionnel
-- Styles de modules : carrés, points, arrondis
-- Échelle et marge réglables
-- **Textes personnalisés autour du QR code** : nombre illimité, 8 points d'accroche (coins, côtés, haut, bas), police, taille, couleur et décalage X/Y réglables par texte
-- **Export / import de la configuration en JSON** (contenu, couleurs, textes, mode sombre)
-- Export **PNG** et **SVG vectoriel** (rects et textes réels, pas une image bitmap)
-- Mode sombre 🌙 (mémorisé dans `localStorage`)
-- **Affichage adaptatif PC / smartphone** : détection en JavaScript (`matchMedia` + `userAgent`) qui charge `style-pc.css` ou `style-mobile.css` ; en version mobile, la largeur maximale du site s'adapte à 100 % de l'écran
+> Le PNG est une capture fidèle du canevas. Le SVG est construit à partir d’éléments SVG ; selon l’implémentation de l’exporteur, certains traitements de rendu du canevas (par exemple le style Metaballs ou le dégradé) peuvent ne pas y être reproduits à l’identique.
 
----
+## Architecture
 
-## 🏗️ Architecture
-```
-Navigateur                              WebAssembly
-──────────                              ───────────
-index.html  (script de détection PC/mobile dans le <head>)
- ├─ css/style-pc.css      ← chargé sur PC
- ├─ css/style-mobile.css  ← chargé sur smartphone (largeur fluide 100 %)
- ├─ js/main.js        orchestration UI, dark mode, textes, événements
- ├─ js/qr-service.js  pont vers le module WASM (createQRCodeModule)
- ├─ js/renderer.js    dessin Canvas 2D (styles, dégradé, textes)
- ├─ js/texts.js       modèle des textes + 8 points d'accroche
- ├─ js/config.js      export / import de la config JSON
- ├─ js/exporters.js   export PNG / SVG vectoriel
- └─ tools/qrcode.js / qrcode.wasm   ← bindings Emscripten (embind)
-                                        wasm/bindings.cpp (C++)
-                                        └─ QRCodeGenerator (FetchContent)
-```
+Le navigateur orchestre l’interface et le rendu, tandis que le module WebAssembly ne calcule que les données du QR. Le rendu et les options visuelles restent côté JavaScript.
 
-- Le C++ expose une seule fonction `generateQR(text, level, couleurs)` qui renvoie la matrice aplatie du QR code (`matrix[y * size + x]`) plus les couleurs, via des `value_object` embind. Les erreurs de génération sont interceptées côté C++ (exceptions activées) et journalisées dans la console JS : un résultat vide (`size = 0`) signale l'échec.
-- Tout le rendu (styles de modules, dégradé, textes, marges) est fait côté JavaScript en Canvas 2D : le WASM ne fait que le calcul de la matrice.
-- **Responsive** : un petit script inline dans `index.html` détecte la largeur de l'écran (`max-width: 820px`) et le type d'appareil, puis injecte dynamiquement la bonne feuille de style. Sur mobile, le layout passe en colonne unique avec la preview en haut.
+| Module | Rôle |
+| --- | --- |
+| `index.html` | Structure de l’interface : nom et contenu du QR, commandes d’apparence et de couleur, panneau de textes, aperçu et boutons d’export/import. Détecte PC/mobile et charge la feuille de style adaptée. Charge le glue Emscripten avant le module JavaScript. |
+| `js/main.js` | Orchestration de l’interface : mode sombre, génération, synchronisation de l’aperçu, édition dynamique des textes, icônes, commandes d’import/export JSON et nommage des exports. L’échelle des icônes est arrondie à deux décimales. |
+| `js/renderer.js` | Dessin Canvas 2D : styles `square`, `dots`, `rounded` et `metaballs`, couleurs et dégradé, dimensions, positions des textes et rendu de leurs icônes. |
+| `js/texts.js` | Modèle des textes et définition des huit points d’accroche. Stocke le contenu, l’état actif, la police, les offsets, l’icône, `iconPos` et `iconScale`. |
+| `js/config.js` | Sérialisation et restauration de la configuration JSON, y compris `qrName`, `darkMode` et les textes. |
+| `js/exporters.js` | Téléchargements PNG et SVG ; assainit le nom de fichier dérivé de `qrName` (`safeName`). |
+| `js/qr-service.js` | Pont JavaScript vers le module généré par Emscripten : initialise le module et lui transmet le contenu, le niveau de correction et les couleurs. |
+| `wasm/bindings.cpp` | Interface C++/JavaScript via embind : expose `generateQR`, enregistre `std::vector<int>` avec `register_vector`, et convertit les exceptions en erreurs de console avec un résultat vide en cas d’échec. |
+| `tools/qrcode.js`, `tools/qrcode.wasm` | Glue JavaScript et binaire WebAssembly produits par la compilation. |
 
----
+`bindings.cpp` aplatit la matrice QR dans un vecteur d’entiers, indexé par `matrix[y * size + x]`. Le résultat expose également sa taille et les couleurs. Les exceptions standard et inconnues sont interceptées côté C++ ; une taille nulle et une matrice vide signalent un échec au client.
 
-## 📁 Structure du projet
+## Structure du projet
 
-```
+```text
 QRCodeWebEditor/
-├── CMakeLists.txt                 # Build WASM (Emscripten, C++17)
-├── Start.bat                      # Build + serveur local (Windows)
-├── Start.sh                       # Build + serveur local (Linux/macOS)
+├── CMakeLists.txt
+├── Start.bat                       # Compilation et serveur local sous Windows
+├── Start.sh                        # Compilation et serveur local sous Linux/macOS
 ├── cmake/
-│   └── FetchQRCodeGenerator.cmake # Récupère QRCodeGenerator (FetchContent)
+│   └── FetchQRCodeGenerator.cmake  # Récupération de la dépendance C++
 ├── wasm/
-│   └── bindings.cpp               # Bindings embind (C++ → JS)
-├── external/qrcodegen/            # Cloné par Start.bat (hors git)
+│   └── bindings.cpp                # Bindings C++ / WebAssembly
+├── external/
+│   └── qrcodegen/                  # Dépendance récupérée au build (hors dépôt)
 └── web/
-    ├── index.html                 # inclut le script de détection PC/mobile
+    ├── index.html
     ├── css/
-    │   ├── style-pc.css           # mise en page desktop (max-width 1100px, 2 colonnes)
-    │   └── style-mobile.css       # mise en page smartphone (100 % largeur, colonne unique)
-    ├── js/                        # main.js, qr-service.js, renderer.js, texts.js, config.js, exporters.js
+    │   ├── style-pc.css
+    │   └── style-mobile.css
+    ├── js/
+    │   ├── main.js
+    │   ├── qr-service.js
+    │   ├── renderer.js
+    │   ├── exporters.js
+    │   ├── config.js
+    │   └── texts.js
     └── tools/
-        ├── qrcode.js              # Généré (glue Emscripten)
-        └── qrcode.wasm            # Généré (module WASM)
+        ├── qrcode.js               # Généré par Emscripten
+        └── qrcode.wasm             # Généré par Emscripten
 ```
 
----
+## Prérequis
 
-## 🛠️ Prérequis
+- **Emscripten SDK (emsdk)**, avec son environnement activé pour compiler en WebAssembly.
+- **CMake 3.10 ou supérieur** et **Ninja**.
+- **Git**, pour récupérer `QRCodeGenerator`.
+- **Python 3**, utilisé par le serveur HTTP local dans la commande de build manuel.
 
-- [Emscripten SDK (emsdk)](https://emscripten.org/docs/getting_started/downloads.html)
-- **CMake** (≥ 3.10) et **Ninja**
-- **Git**
-- **Python 3** (pour le serveur local)
+Les scripts de lancement peuvent nécessiter d’adapter les chemins d’Emscripten (et, sous Windows, de CMake) à l’installation locale. Sous Linux/macOS, le chemin par défaut d’emsdk est généralement `~/emsdk`.
 
-> **Windows** : adapte `EMSDK_PATH` et `CMAKE_BIN` en haut de `Start.bat`.
-> **Linux/macOS** : adapte `EMSDK_PATH` en haut de `Start.sh` (par défaut `~/emsdk`).
+## Lancement
 
----
-
-## 🚀 Lancer le projet
+Depuis la racine du projet, le script prépare la dépendance, configure et compile la cible WebAssembly, copie les artefacts dans `web/tools/` et démarre un serveur local.
 
 ### Windows
 
@@ -98,32 +94,33 @@ chmod +x Start.sh
 ./Start.sh
 ```
 
-Les scripts enchaînent : récupération de QRCodeGenerator → configuration CMake avec le toolchain Emscripten → compilation de la cible qrcode → copie de qrcode.js / qrcode.wasm dans web/tools/ → serveur local.
+Ouvrez ensuite [http://localhost:8080](http://localhost:8080). Utilisez un serveur HTTP local plutôt que d’ouvrir `index.html` directement : le chargement des modules JavaScript et WebAssembly requiert un contexte servi par HTTP.
 
-Ouvre ensuite : http://localhost:8080
+## Build manuel
 
----
+Depuis la racine du dépôt (les exemples ci-dessous sont pour un shell Linux/macOS) :
 
-## 🔧 Build manuel
-
- 1. Récupérer la bibliothèque
+```bash
+# 1. Récupérer le moteur QR si ce n’est pas déjà fait
 git clone https://github.com/LepetitPortfolio/QRCodeGenerator.git external/qrcodegen
 
- 2. Activer Emscripten
-source  $ EMSDK/emsdk_env.sh        # ou emsdk_env.bat sous Windows
+# 2. Activer l’environnement Emscripten
+source "$EMSDK/emsdk_env.sh"
 
- 3. Configurer + compiler
+# 3. Configurer puis compiler la cible WebAssembly
 emcmake cmake -B build -S . -G Ninja \
-  -DFETCHCONTENT_SOURCE_DIR_QRCODEGEN= $ PWD/external/qrcodegen \
+  -DFETCHCONTENT_SOURCE_DIR_QRCODEGEN="$PWD/external/qrcodegen" \
   -DCMAKE_HAVE_LIBC_PTHREAD=TRUE
 cmake --build build --target qrcode
 
- 4. Copier les artefacts et servir
+# 4. Installer les artefacts générés et servir l’application
 cp build/qrcode.js build/qrcode.wasm web/tools/
-cd web && python3 -m http.server 8080
+cd web
+python3 -m http.server 8080
+```
 
----
+Sous Windows, activez l’environnement avec `emsdk_env.bat` (ou le script équivalent de votre installation) et adaptez les commandes de copie à votre terminal. L’application est alors disponible sur `http://localhost:8080`.
 
-## 📜 Licence
+## Licence
 
-Projet personnel. Voir le dépôt QRCodeGenerator pour la licence du moteur.
+Projet personnel. Les fichiers fournis ne précisent pas de licence distincte pour l’application. Le moteur de génération est fourni par [QRCodeGenerator](https://github.com/LepetitPortfolio/QRCodeGenerator) : consultez son dépôt pour connaître sa licence et ses conditions d’utilisation.
