@@ -7,7 +7,7 @@ export function drawQR(canvas, r, opts) {
   const { scale, marge, style, gradient, cGrad } = opts;
 
   const qrSize = (r.size + marge * 2) * scale;
-  const pad = 10; // espace autour d'un texte
+  const pad = 10;
 
   // bandes selon le point d'accroche (anchor)
   const bands = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -40,31 +40,79 @@ export function drawQR(canvas, r, opts) {
   const ox = bands.left, oy = bands.top;
   lastQRRect = { x: ox, y: oy, size: qrSize };
   const grad = hexToRgba(cGrad);
-  for (let y = 0; y < r.size; y++) {
-    for (let x = 0; x < r.size; x++) {
-      if (!r.matrix.get(y * r.size + x)) continue;
-      const px = ox + (x + marge) * scale;
-      const py = oy + (y + marge) * scale;
-      ctx.fillStyle = gradient
-        ? lerp(`rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`, grad, (x + y) / (2 * r.size))
-        : `rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`;
 
-      if (style === 'dots') {
-        ctx.beginPath();
-        ctx.arc(px + scale / 2, py + scale / 2, scale / 2, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (style === 'rounded') {
-        ctx.beginPath();
-        ctx.roundRect(px, py, scale, scale, scale * 0.3);
-        ctx.fill();
-      } else {
-        ctx.fillRect(px, py, scale, scale);
+  if (style === 'metaballs') 
+  {
+    drawMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad);
+  } 
+  else 
+  {
+    for (let y = 0; y < r.size; y++) 
+    {
+      for (let x = 0; x < r.size; x++) 
+      {
+        if (!r.matrix.get(y * r.size + x)) continue;
+        const px = ox + (x + marge) * scale;
+        const py = oy + (y + marge) * scale;
+        ctx.fillStyle = gradient ? lerp(`rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`, grad, (x + y) / (2 * r.size)) : `rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`;
+
+        if (style === 'dots') 
+        {
+          ctx.beginPath();
+          ctx.arc(px + scale / 2, py + scale / 2, scale / 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        else if (style === 'rounded') 
+        {
+          ctx.beginPath();
+          ctx.roundRect(px, py, scale, scale, scale * 0.3);
+          ctx.fill();
+        } 
+        else 
+        {
+          ctx.fillRect(px, py, scale, scale);
+        }
       }
     }
   }
 
   // --- Textes positionnés par point d'accroche ---
   drawTexts(ctx, lastQRRect);
+}
+
+/* 🫧 Style Metaballs : cercles qui fusionnent (seuil sur l'alpha) */
+function drawMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad) {
+  const tmp = document.createElement('canvas');
+  tmp.width = ctx.canvas.width;
+  tmp.height = ctx.canvas.height;
+  const tctx = tmp.getContext('2d');
+
+  // 1) dessiner des cercles qui se chevauchent (rayon > moitié du module)
+  const radius = scale * 0.75;
+  for (let y = 0; y < r.size; y++) 
+  {
+    for (let x = 0; x < r.size; x++) 
+    {
+      if (!r.matrix.get(y * r.size + x)) continue;
+
+      const cx = ox + (x + marge) * scale + scale / 2;
+      const cy = oy + (y + marge) * scale + scale / 2;
+      
+      tctx.fillStyle = gradient ? lerp(`rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`, grad, (x + y) / (2 * r.size)) : `rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`;
+      tctx.beginPath();
+      tctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      tctx.fill();
+    }
+  }
+
+  // 2) effet "gooey" : seuillage de l'alpha pour fusionner les formes
+  const img = tctx.getImageData(0, 0, tmp.width, tmp.height);
+  const d = img.data;
+  for (let i = 3; i < d.length; i += 4) {
+    d[i] = d[i] > 110 ? 255 : 0; // alpha seuillé → bords nets, blobs fusionnés
+  }
+  tctx.putImageData(img, 0, 0);
+  ctx.drawImage(tmp, 0, 0);
 }
 
 export function drawTexts(ctx, qrRect) {
@@ -82,27 +130,24 @@ export function drawTexts(ctx, qrRect) {
 
     const hasIcon = t.icon && t.iconPos !== 'none';
     const iconSize = Math.round(t.size * (t.iconScale || 1));
-    // espace à gauche de l'icône "avant", plus grand à droite du texte
     const gapL = hasIcon ? Math.round(t.size * 0.35) : 0;
-    const gapR = hasIcon ? Math.round(t.size * 0.60) : 0; // ← espace ajouté à droite
+    const gapR = hasIcon ? Math.round(t.size * 0.60) : 0;
 
     if (hasIcon) {
       const textW = ctx.measureText(t.content).width;
       ctx.font = `${iconSize}px sans-serif`;
-      // décalage du centre du texte si icône(s) présente(s)
       const shift = t.iconPos === 'both' ? gapL + iconSize + gapR
                     : (t.iconPos === 'after' ? gapR + iconSize / 2 : (gapL + iconSize) / 2);
       let tx = px;
       if (a.ha === 'left')        tx = px + (t.iconPos === 'before' || t.iconPos === 'both' ? shift : 0);
       else if (a.ha === 'right')  tx = px - (t.iconPos === 'after'  || t.iconPos === 'both' ? shift : 0);
-      else                        tx = px; // center : décalé manuellement ci-dessous
+      else                        tx = px;
       if (a.ha === 'center') {
         if (t.iconPos === 'before') tx = px - shift;
         else if (t.iconPos === 'after') tx = px + shift;
       }
 
       const drawIcon = (ix) => ctx.fillText(t.icon, ix, py);
-      // icône avant le texte (espace gapL)
       if (t.iconPos === 'before' || t.iconPos === 'both') {
         let ix = tx;
         if (a.ha === 'left')   ix = px - gapL - iconSize;
@@ -110,7 +155,6 @@ export function drawTexts(ctx, qrRect) {
         if (a.ha === 'center') ix = tx - textW / 2 - gapL - iconSize;
         drawIcon(ix);
       }
-      // icône après le texte (espace gapR élargi)
       if (t.iconPos === 'after' || t.iconPos === 'both') {
         let ix = tx;
         if (a.ha === 'left')   ix = tx + textW + gapR;
