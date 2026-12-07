@@ -145,10 +145,9 @@ function update() {
 
 initQRService()
   .then(() => {
-    document.querySelectorAll('#qrText,#qrLevel,#qrStyle,#qrScale,#qrMarge,#cDark,#cBg,#cGrad')
-      .forEach(el => el.addEventListener('input', update));
-    $('btnPNG').addEventListener('click', () => downloadPNG(canvas));
-    $('btnSVG').addEventListener('click', () => downloadSVG(canvas, lastResult, lastOpts));
+    document.querySelectorAll('#qrText,#qrLevel,#qrStyle,#qrScale,#qrMarge,#cDark,#cBg,#cGrad').forEach(el => el.addEventListener('input', update));
+    $('btnPNG').addEventListener('click', () => downloadPNG(canvas, $('qrName').value));
+    $('btnSVG').addEventListener('click', () => downloadSVG(canvas, lastResult, lastOpts, $('qrName').value));
     update();
     $('btnExport').addEventListener('click', exportConfig);
     $('btnImport').addEventListener('click', () => $('fileImport').click());

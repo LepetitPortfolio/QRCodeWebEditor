@@ -11,8 +11,10 @@ export function drawQR(canvas, r, opts) {
 
   // bandes selon le point d'accroche (anchor)
   const bands = { top: 0, bottom: 0, left: 0, right: 0 };
-  for (const t of texts) {
+  for (const t of texts) 
+  {
     if (!t.enabled || !t.content?.trim()) continue;
+    
     const iconCount = !t.icon || t.iconPos === 'none' ? 0 : (t.iconPos === 'both' ? 2 : 1);
     const gapL = Math.round(t.size * 0.35);
     const gapR = Math.round(t.size * 0.60);
