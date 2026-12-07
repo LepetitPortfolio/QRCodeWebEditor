@@ -143,8 +143,8 @@ function update() {
   }
 }
 
-initQRService()
-  .then(() => {
+initQRService().then(() => 
+  {
     document.querySelectorAll('#qrText,#qrLevel,#qrStyle,#qrScale,#qrMarge,#cDark,#cBg,#cGrad').forEach(el => el.addEventListener('input', update));
     $('btnPNG').addEventListener('click', () => downloadPNG(canvas, $('qrName').value));
     $('btnSVG').addEventListener('click', () => downloadSVG(canvas, lastResult, lastOpts, $('qrName').value));

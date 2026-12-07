@@ -23,7 +23,8 @@ export function hexToColor(h) {
 
 const WHITE = { r: 255, g: 255, b: 255, a: 255 };
 
-export function generate(text, level, cDark, cBg) {
+export function generate(text, level, cDark, cBg) 
+{
   if (!Module) throw new Error("Module QR non initialisé (initQRService pas appelé ?)");
-  return Module.generateQR(text, level, hexToColor(cDark), WHITE, hexToColor(cBg));
+  return Module.generateQR(text, level, hexToColor(cDark), hexToColor(cBg), hexToColor(cBg));
 }

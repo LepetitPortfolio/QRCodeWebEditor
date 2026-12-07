@@ -89,8 +89,10 @@ function drawMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad, smooth = fa
   const tctx = tmp.getContext('2d');
 
   const radius = smooth ? scale * 0.72 : scale * 0.75;
-  for (let y = 0; y < r.size; y++) {
-    for (let x = 0; x < r.size; x++) {
+  for (let y = 0; y < r.size; y++) 
+  {
+    for (let x = 0; x < r.size; x++) 
+    {
       if (!r.matrix.get(y * r.size + x)) continue;
       const cx = ox + (x + marge) * scale + scale / 2;
       const cy = oy + (y + marge) * scale + scale / 2;
@@ -134,8 +136,10 @@ function drawSmoothMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad)
     const tctx = tmp.getContext('2d');
 
     const radius = scale * coefRadius;
-    for (let y = 0; y < r.size; y++) {
-      for (let x = 0; x < r.size; x++) {
+    for (let y = 0; y < r.size; y++) 
+    {
+      for (let x = 0; x < r.size; x++) 
+      {
         if (!mask[y * r.size + x]) continue;
         const cx = ox + (x + marge) * scale + scale / 2;
         const cy = oy + (y + marge) * scale + scale / 2;
@@ -166,7 +170,7 @@ function drawSmoothMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad)
   const m0 = new Array(r.size * r.size);
   for (let i = 0; i < m0.length; i++) m0[i] = !r.matrix.get(i);
   const bgColor = `rgb(${r.bit0.r},${r.bit0.g},${r.bit0.b})`;
-  const layer0 = metaballLayer(m0, () => bgColor, 0.72);
+  const layer0 = metaballLayer(m0, () => bgColor, 0.75);
 
   // couche 2 (dessus) : bits 1
   const m1 = new Array(r.size * r.size);
@@ -178,7 +182,8 @@ function drawSmoothMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad)
   ctx.drawImage(layer1, 0, 0);
 }
 
-export function drawTexts(ctx, qrRect) {
+export function drawTexts(ctx, qrRect) 
+{
   for (const t of texts) {
     if (!t.enabled || !t.content?.trim()) continue;
     const a = anchorPoints[t.anchor] || anchorPoints['bottom'];
