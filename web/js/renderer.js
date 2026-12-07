@@ -43,10 +43,14 @@ export function drawQR(canvas, r, opts) {
   lastQRRect = { x: ox, y: oy, size: qrSize };
   const grad = hexToRgba(cGrad);
 
-  if (style === 'metaballs') 
+  if (style === 'rounded') 
   {
-    drawMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad);
+    drawSmoothMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad);
   } 
+  else if (style === 'metaballs') 
+  {
+    drawMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad, false);
+  }
   else 
   {
     for (let y = 0; y < r.size; y++) 
@@ -64,12 +68,6 @@ export function drawQR(canvas, r, opts) {
           ctx.arc(px + scale / 2, py + scale / 2, scale / 2, 0, Math.PI * 2);
           ctx.fill();
         }
-        else if (style === 'rounded') 
-        {
-          ctx.beginPath();
-          ctx.roundRect(px, py, scale, scale, scale * 0.3);
-          ctx.fill();
-        } 
         else 
         {
           ctx.fillRect(px, py, scale, scale);
@@ -82,39 +80,102 @@ export function drawQR(canvas, r, opts) {
   drawTexts(ctx, lastQRRect);
 }
 
-/* 🫧 Style Metaballs : cercles qui fusionnent (seuil sur l'alpha) */
-function drawMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad) {
+/* 🫧 Metaballs classique : seuillage sec, bords nets */
+function drawMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad, smooth = false) 
+{
   const tmp = document.createElement('canvas');
   tmp.width = ctx.canvas.width;
   tmp.height = ctx.canvas.height;
   const tctx = tmp.getContext('2d');
 
-  // 1) dessiner des cercles qui se chevauchent (rayon > moitié du module)
-  const radius = scale * 0.75;
-  for (let y = 0; y < r.size; y++) 
-  {
-    for (let x = 0; x < r.size; x++) 
-    {
+  const radius = smooth ? scale * 0.72 : scale * 0.75;
+  for (let y = 0; y < r.size; y++) {
+    for (let x = 0; x < r.size; x++) {
       if (!r.matrix.get(y * r.size + x)) continue;
-
       const cx = ox + (x + marge) * scale + scale / 2;
       const cy = oy + (y + marge) * scale + scale / 2;
-      
-      tctx.fillStyle = gradient ? lerp(`rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`, grad, (x + y) / (2 * r.size)) : `rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`;
+      tctx.fillStyle = gradient
+        ? lerp(`rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`, grad, (x + y) / (2 * r.size))
+        : `rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`;
       tctx.beginPath();
       tctx.arc(cx, cy, radius, 0, Math.PI * 2);
       tctx.fill();
     }
   }
 
-  // 2) effet "gooey" : seuillage de l'alpha pour fusionner les formes
+  if (smooth) 
+  {
+    tctx.filter = `blur(${Math.max(2, scale * 0.22)}px)`;
+    tctx.drawImage(tmp, 0, 0);
+    tctx.filter = 'none';
+  }
+
   const img = tctx.getImageData(0, 0, tmp.width, tmp.height);
   const d = img.data;
+  const threshold = smooth ? 90 : 110;
   for (let i = 3; i < d.length; i += 4) {
-    d[i] = d[i] > 110 ? 255 : 0; // alpha seuillé → bords nets, blobs fusionnés
+    d[i] = d[i] > threshold ? 255 : 0;
   }
   tctx.putImageData(img, 0, 0);
   ctx.drawImage(tmp, 0, 0);
+}
+
+/* 🌊 Flaque lisse 2 couches :
+   - couche du dessous : bits 0 en couleur de fond (bien visibles)
+   - couche du dessus   : bits 1 en couleur de premier plan */
+function drawSmoothMetaballs(ctx, r, ox, oy, scale, marge, gradient, grad) 
+{
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+
+  function metaballLayer(mask, colorFn, coefRadius) 
+  {
+    const tmp = document.createElement('canvas');
+    tmp.width = W; tmp.height = H;
+    const tctx = tmp.getContext('2d');
+
+    const radius = scale * coefRadius;
+    for (let y = 0; y < r.size; y++) {
+      for (let x = 0; x < r.size; x++) {
+        if (!mask[y * r.size + x]) continue;
+        const cx = ox + (x + marge) * scale + scale / 2;
+        const cy = oy + (y + marge) * scale + scale / 2;
+        tctx.fillStyle = colorFn(x, y);
+        tctx.beginPath();
+        tctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        tctx.fill();
+      }
+    }
+
+    // flou léger : jonctions liquides entre voisins
+    tctx.filter = `blur(${Math.max(2, scale * 0.22)}px)`;
+    tctx.drawImage(tmp, 0, 0);
+    tctx.filter = 'none';
+
+    // seuillage : on garde uniquement les zones bien remplies
+    const img = tctx.getImageData(0, 0, W, H);
+    const d = img.data;
+    for (let i = 3; i < d.length; i += 4) 
+    {
+      d[i] = d[i] > 90 ? 255 : 0;
+    }
+    tctx.putImageData(img, 0, 0);
+    return tmp;
+  }
+
+  // couche 1 (fond) : bits 0
+  const m0 = new Array(r.size * r.size);
+  for (let i = 0; i < m0.length; i++) m0[i] = !r.matrix.get(i);
+  const bgColor = `rgb(${r.bit0.r},${r.bit0.g},${r.bit0.b})`;
+  const layer0 = metaballLayer(m0, () => bgColor, 0.72);
+
+  // couche 2 (dessus) : bits 1
+  const m1 = new Array(r.size * r.size);
+  for (let i = 0; i < m1.length; i++) m1[i] = !!r.matrix.get(i);
+  const layer1 = metaballLayer(m1, (x, y) => gradient ? lerp(`rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`, grad, (x + y) / (2 * r.size)): `rgb(${r.bit1.r},${r.bit1.g},${r.bit1.b})`, 0.5);
+
+  // superposition : fond d'abord, bits 1 par-dessus
+  ctx.drawImage(layer0, 0, 0);
+  ctx.drawImage(layer1, 0, 0);
 }
 
 export function drawTexts(ctx, qrRect) {
